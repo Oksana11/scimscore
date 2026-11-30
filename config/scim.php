@@ -36,4 +36,10 @@ return [
         'cache_minutes' => 1440,
     ],
 
+
+    // Contact form captcha (self-hosted proof of work). Average work ≈ 0.75 × max_counter hashes.
+    'altcha' => [
+        'max_counter' => (int) env('ALTCHA_MAX_COUNTER', 60000),
+        'ttl' => 600,
+    ],
 ];

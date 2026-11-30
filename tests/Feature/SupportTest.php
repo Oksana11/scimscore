@@ -22,6 +22,21 @@ class SupportTest extends TestCase
         $this->withoutVite();
     }
 
+    /** Solves a captcha challenge the way the browser widget does. */
+    private function captcha(): string
+    {
+        $challenge = $this->getJson('/support/challenge')->assertOk()->json();
+        $p = $challenge['parameters'];
+        for ($counter = 0; ; $counter++) {
+            $key = hash('sha256', hex2bin($p['salt']).hex2bin($p['nonce']).pack('N', $counter));
+            if (str_starts_with($key, $p['keyPrefix'])) {
+                break;
+            }
+        }
+
+        return base64_encode(json_encode(['challenge' => $challenge, 'solution' => ['counter' => $counter, 'derivedKey' => $key, 'time' => 1]]));
+    }
+
     private function admin(): Admin
     {
         $admin = Admin::query()->create(['email' => 'boss@scim.org', 'name' => 'Boss']);
@@ -36,7 +51,7 @@ class SupportTest extends TestCase
         Mail::fake();
 
         $this->get('/support')->assertOk()->assertSee('Contact support');
-        $this->post('/support', ['email' => 'Doc@Example.com', 'subject' => 'Export', 'message' => 'How do I export data?'])
+        $this->post('/support', ['email' => 'Doc@Example.com', 'subject' => 'Export', 'message' => 'How do I export data?', 'altcha' => $this->captcha()])
             ->assertRedirect('/support');
 
         $msg = SupportMessage::query()->sole();
@@ -46,6 +61,44 @@ class SupportTest extends TestCase
         $this->assertStringNotContainsString('doc@example.com', $raw->email);
         $this->assertStringNotContainsString('export', $raw->message);
         Mail::assertNothingSent();
+    }
+
+    public function test_captcha_is_required_and_checked(): void
+    {
+        $form = ['email' => 'doc@example.com', 'subject' => 'Hello', 'message' => 'A question about prices'];
+
+        $this->post('/support', $form + ['altcha' => base64_encode('{"challenge":null}')])->assertSessionHasErrors('altcha');
+
+        $captcha = $this->captcha();
+        $forged = json_decode(base64_decode($captcha), true);
+        $forged['challenge']['parameters']['keyPrefix'] = '00';
+        $this->post('/support', $form + ['altcha' => base64_encode(json_encode($forged))])->assertSessionHasErrors('altcha');
+
+        $wrong = json_decode(base64_decode($captcha), true);
+        $wrong['solution']['counter']++;
+        $this->post('/support', $form + ['altcha' => base64_encode(json_encode($wrong))])->assertSessionHasErrors('altcha');
+
+        $this->post('/support', $form)->assertSessionHasErrors('altcha');
+        $this->assertSame(0, SupportMessage::query()->count());
+    }
+
+    public function test_captcha_can_be_used_only_once(): void
+    {
+        $form = ['email' => 'doc@example.com', 'subject' => 'Hello', 'message' => 'A question about prices', 'altcha' => $this->captcha()];
+
+        $this->post('/support', $form)->assertSessionHasNoErrors();
+        $this->post('/support', $form)->assertSessionHasErrors('altcha');
+        $this->assertSame(1, SupportMessage::query()->count());
+    }
+
+    public function test_expired_captcha_is_rejected(): void
+    {
+        $captcha = $this->captcha();
+        $this->travel(11)->minutes();
+
+        $this->post('/support', ['email' => 'doc@example.com', 'subject' => 'Hello', 'message' => 'A question about prices', 'altcha' => $captcha])
+            ->assertSessionHasErrors('altcha');
+        $this->assertSame(0, SupportMessage::query()->count());
     }
 
     public function test_honeypot_drops_bots(): void
