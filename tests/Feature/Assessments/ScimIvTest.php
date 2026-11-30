@@ -6,6 +6,7 @@ use App\Models\Assessment;
 use App\Models\AssessmentDraft;
 use App\Models\Patient;
 use App\Models\User;
+use App\Services\Export\AssessmentExporter;
 use App\Services\Privacy\DataEraser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
@@ -217,7 +218,7 @@ class ScimIvTest extends TestCase
         [$user, $patient] = $this->doctorWithPatient();
         $this->actingAs($user)->post($this->url($patient), $this->form())->assertRedirect();
 
-        $exporter = app(\App\Services\Export\AssessmentExporter::class);
+        $exporter = app(AssessmentExporter::class);
         $a = Assessment::query()->with(['result', 'patient'])->sole();
         $row = array_combine($exporter->header('user'), $exporter->values($a, 'user'));
 

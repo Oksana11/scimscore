@@ -14,6 +14,7 @@ use App\Scoring\InvalidScimAnswers;
 use App\Scoring\ScimDefinition;
 use App\Services\Assessments\AssessmentRecorder;
 use App\Support\Security\AuditLogger;
+use Carbon\CarbonInterface;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -69,7 +70,7 @@ class PatientAssessmentController extends Controller
      * Item 10 history: up to 6 latest screenings of this version per patient type, oldest first.
      * Saved assessments are always completed (drafts live in their own table).
      *
-     * @return array<string, list<array{date: \Carbon\CarbonInterface, score: int|null, marks: list<bool>}>>
+     * @return array<string, list<array{date: CarbonInterface, score: int|null, marks: list<bool>}>>
      */
     private function transferHistory(Patient $patient, ScimVersion $version): array
     {

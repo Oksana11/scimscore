@@ -8,6 +8,7 @@ use App\Enums\Etiology;
 use App\Enums\Gender;
 use App\Enums\NeurologicalLevel;
 use App\Enums\ScimVersion;
+use App\Scoring\ScimDefinition;
 use Database\Factories\AssessmentFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -79,7 +80,7 @@ class Assessment extends Model
             return null;
         }
 
-        $item = \App\Scoring\ScimDefinition::for($this->scim_version)->transferItem();
+        $item = ScimDefinition::for($this->scim_version)->transferItem();
         $label = collect($item['patient_types'] ?? [])->firstWhere('key', $this->transfer['type'])['label'] ?? $this->transfer['type'];
 
         return $label.' — '.count(array_filter($this->transfer['marks'])).' of '.count($this->transfer['marks']).' activities';
