@@ -4,6 +4,7 @@
     h1 { font-size: 16px; margin: 0 0 4px; }
     h2 { font-size: 12px; margin: 16px 0 6px; }
     .muted { color: #64748b; }
+    .ident { font-size: 12px; font-weight: bold; margin: 0 0 8px; }
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: 4px 6px; border-bottom: 1px solid #e2e8f0; text-align: left; vertical-align: top; }
     th { background: #f1f5f9; font-weight: bold; }
