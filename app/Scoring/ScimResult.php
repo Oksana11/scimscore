@@ -20,6 +20,10 @@ final readonly class ScimResult
         public ?string $grade,
         /** Total score of the grade's reference profile (the "median" shown by the old site). */
         public ?int $gradeReferenceTotal,
+        /** @var array<string, int> validated item scores, including computed items (SCIM IV q10) */
+        public array $answers = [],
+        /** @var array{type: string, marks: list<bool>}|null SCIM IV item 10 checklist */
+        public ?array $transfer = null,
     ) {}
 
     /**

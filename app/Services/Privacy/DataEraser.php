@@ -3,6 +3,7 @@
 namespace App\Services\Privacy;
 
 use App\Models\Assessment;
+use App\Models\AssessmentDraft;
 use App\Models\EmailChangeRequest;
 use App\Models\Patient;
 use App\Models\SupportMessage;
@@ -31,6 +32,8 @@ class DataEraser
                 'alias' => null, 'alias_bidx' => null,
             ]);
             $user->profile()->delete();
+            AssessmentDraft::query()->where('user_id', $user->id)->delete();
+            Assessment::query()->where('user_id', $user->id)->whereNotNull('examiner')->update(['examiner' => null]);
             EmailChangeRequest::query()->where('user_id', $user->id)->delete();
             SupportMessage::query()->where('user_id', $user->id)->delete();
             DB::table('sessions')->where('user_id', $user->id)->delete();
@@ -54,6 +57,7 @@ class DataEraser
             $ids = Assessment::query()->where('patient_id', $patient->id)->pluck('id');
             DB::table('assessment_results')->whereIn('assessment_id', $ids)->delete();
             Assessment::query()->whereIn('id', $ids)->delete();
+            AssessmentDraft::query()->where('patient_id', $patient->id)->delete();
 
             $this->audit->log('privacy.patient_deleted', $patient, ['by' => $by, 'assessments' => $ids->count()]);
             $patient->delete();

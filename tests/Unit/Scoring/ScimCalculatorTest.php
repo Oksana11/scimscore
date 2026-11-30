@@ -138,22 +138,107 @@ class ScimCalculatorTest extends TestCase
         $this->calc(ScimVersion::III, new ScimInput($answers));
     }
 
-    public function test_scim_iv_uses_the_same_formula_and_has_no_grade(): void
+    /** SCIM IV example from the specification (29 Nov 2026): 15 / 33 / 12, total 60. */
+    private const IV_EXAMPLE = ['q1' => 3, 'q2A' => 2, 'q2B' => 1, 'q3A' => 4, 'q3B' => 2, 'q4' => 3,
+        'q5' => 10, 'q6' => 11, 'q7' => 8, 'q8' => 4,
+        'q9' => 4, 'q11' => 2, 'q12' => 2, 'q13' => 1, 'q14' => 0];
+
+    private const IV_EXAMPLE_MARKS = [true, true, false, false, true, true, true, false, false];
+
+    /** @return array<string, int> lowest or highest option of every SCIM IV item */
+    private function ivExtreme(callable $pick): array
     {
-        // Same structure as III until the customer provides the SCIM IV questionnaire.
-        $iii = json_decode((string) file_get_contents(resource_path('scim/scim-iii.json')), true);
-        unset($iii['grade_reference']);
-        ScimDefinition::override(ScimVersion::IV, $iii);
+        return array_map(fn (array $scores) => $pick($scores), ScimDefinition::for(ScimVersion::IV)->allowedScores());
+    }
 
-        $male = $this->calc(ScimVersion::IV, new ScimInput($this->answers(self::E), ams: 50, age: 40, gender: Gender::Male));
-        $female = $this->calc(ScimVersion::IV, new ScimInput($this->answers(self::E), ams: 50, age: 40, gender: Gender::Female));
+    public function test_transfer_score_mapping(): void
+    {
+        $this->assertSame([0, 1, 1, 2, 2, 3, 4, 5, 6, 7], array_map(ScimCalculator::transferScore(...), range(0, 9)));
 
-        $this->assertSame(66.7, $male->sciarmiTotal);
-        $this->assertSame(68.49, $female->sciarmiTotal);
+        $this->expectException(\InvalidArgumentException::class);
+        ScimCalculator::transferScore(10);
+    }
+
+    public function test_scim_iv_definition(): void
+    {
+        $def = ScimDefinition::for(ScimVersion::IV);
+
+        $this->assertSame(14, $def->itemCount());
+        $this->assertSame(16, $def->answerCount()); // 15 radio groups + patient type of item 10
+        $this->assertSame(['q1', 'q2A', 'q2B', 'q3A', 'q3B', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q11', 'q12', 'q13', 'q14'], array_keys($def->allowedScores()));
+        $this->assertSame([0, 2, 4, 6, 8, 10], $def->allowedScores()['q5']);
+        $this->assertSame([0, 5, 8, 10], $def->allowedScores()['q7']);
+        $this->assertContains('q10', $def->sectionItems()['mobility']);
+        $this->assertSame(['wc', 'walk'], array_column($def->transferItem()['patient_types'], 'key'));
+        foreach ($def->transferItem()['patient_types'] as $type) {
+            $this->assertCount(9, $type['activities']);
+        }
+        $this->assertNull($def->gradeReferences());
+        $this->assertNull(ScimDefinition::for(ScimVersion::III)->transferItem());
+    }
+
+    public function test_scim_iv_specification_example(): void
+    {
+        $r = $this->calc(ScimVersion::IV, new ScimInput(self::IV_EXAMPLE, transfer: ['type' => 'wc', 'marks' => self::IV_EXAMPLE_MARKS]));
+
+        $this->assertSame(15, $r->selfCare);
+        $this->assertSame(33, $r->respirationSphincter);
+        $this->assertSame(12, $r->mobility);
+        $this->assertSame(60, $r->total);
+        $this->assertSame(3, $r->answers['q10']);
+        $this->assertSame(['type' => 'wc', 'marks' => self::IV_EXAMPLE_MARKS], $r->transfer);
+        $this->assertNull($r->grade);
+        $this->assertSame('iv-2026.1', $r->calcVersion);
+    }
+
+    public function test_scim_iv_maximum_and_minimum(): void
+    {
+        $max = $this->calc(ScimVersion::IV, new ScimInput($this->ivExtreme('max'), transfer: ['type' => 'walk', 'marks' => array_fill(0, 9, true)]));
+        $this->assertSame([20, 40, 40, 100], [$max->selfCare, $max->respirationSphincter, $max->mobility, $max->total]);
+
+        $min = $this->calc(ScimVersion::IV, new ScimInput($this->ivExtreme('min'), transfer: ['type' => 'wc', 'marks' => array_fill(0, 9, false)]));
+        $this->assertSame([0, 0, 0, 0], [$min->selfCare, $min->respirationSphincter, $min->mobility, $min->total]);
+    }
+
+    public function test_scim_iv_sci_armi_uses_the_same_formula(): void
+    {
+        $male = $this->calc(ScimVersion::IV, new ScimInput(self::IV_EXAMPLE, ams: 50, age: 40, gender: Gender::Male, transfer: ['type' => 'wc', 'marks' => self::IV_EXAMPLE_MARKS]));
+
+        // 100 · 60 / (30.6 + 1.225·50 − 0.00474·50² − 0.126·40)
+        $this->assertSame(80.04, $male->sciarmiTotal);
         $this->assertNull($male->sciarmiSelfCare);
-        $this->assertNull($male->grade);
+    }
 
-        $noAge = $this->calc(ScimVersion::IV, new ScimInput($this->answers(self::E), ams: 50, gender: Gender::Male));
-        $this->assertNull($noAge->sciarmiTotal);
+    public function test_scim_iv_rejects_invalid_scores_and_transfer_data(): void
+    {
+        $transfer = ['type' => 'wc', 'marks' => self::IV_EXAMPLE_MARKS];
+
+        $cases = [
+            'q7' => [['q7' => 7] + self::IV_EXAMPLE, $transfer],            // not an allowed bowel score
+            'q10' => [['q10' => 7] + self::IV_EXAMPLE, $transfer],          // item 10 is computed, never sent
+        ];
+        foreach ($cases as $key => [$answers, $t]) {
+            try {
+                $this->calc(ScimVersion::IV, new ScimInput($answers, transfer: $t));
+                $this->fail("{$key} was accepted");
+            } catch (InvalidScimAnswers $e) {
+                $this->assertArrayHasKey($key, $e->errors);
+            }
+        }
+
+        $badTransfers = [
+            null,                                                   // no patient type
+            ['type' => 'run', 'marks' => self::IV_EXAMPLE_MARKS],   // unknown type
+            ['type' => 'wc', 'marks' => [true, false]],             // wrong number of marks
+            ['type' => 'wc', 'marks' => array_fill(0, 9, 1)],       // not booleans
+        ];
+        foreach ($badTransfers as $i => $t) {
+            try {
+                $this->calc(ScimVersion::IV, new ScimInput(self::IV_EXAMPLE, transfer: $t));
+                $this->fail("Transfer case {$i} was accepted");
+            } catch (InvalidScimAnswers $e) {
+                $this->assertArrayHasKey('q10', $e->errors);
+            }
+        }
     }
 }

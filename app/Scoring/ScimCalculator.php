@@ -12,6 +12,9 @@ use App\Enums\ScimVersion;
  *   SCI-ARMI = 100 · SCIM / (30.6 + 1.225·AMS − 0.00474·AMS² − 0.126·Age − 1.96·Sex), Sex: male 0, female 1.
  *   Sections (self-care, respiration/sphincter, mobility): plain sums only.
  *
+ * SCIM IV item 10 (transfers): score from the number of activities done without assistance,
+ * 0 → 0, 1–2 → 1, 3–4 → 2, 5–9 → count − 2 (see transferScore()).
+ *
  * Grade A–H (SCIM III only): nearest of 8 reference profiles of the original
  * scimscore.com (sum of absolute item differences).
  *
@@ -28,6 +31,12 @@ final class ScimCalculator
     {
         $definition = ScimDefinition::for($version);
         $answers = $definition->validate($input->answers);
+
+        $transfer = null;
+        if (($item = $definition->transferItem()) !== null) {
+            $transfer = $definition->validateTransfer($input->transfer);
+            $answers[$item['key']] = self::transferScore(count(array_filter($transfer['marks'])));
+        }
 
         $sums = [];
         foreach ($definition->sectionItems() as $section => $keys) {
@@ -52,7 +61,26 @@ final class ScimCalculator
             sciarmiMobility: null,
             grade: $grade,
             gradeReferenceTotal: $gradeTotal,
+            answers: $answers,
+            transfer: $transfer,
         );
+    }
+
+    /**
+     * SCIM IV item 10: number of activities (0–9) performed without assistance → score 0–7.
+     */
+    public static function transferScore(int $count): int
+    {
+        if ($count < 0 || $count > 9) {
+            throw new \InvalidArgumentException('Transfer activity count must be 0–9.');
+        }
+
+        return match (true) {
+            $count === 0 => 0,
+            $count <= 2 => 1,
+            $count <= 4 => 2,
+            default => $count - 2,
+        };
     }
 
     private function sciarmi(int $total, ScimInput $input): ?float
@@ -87,7 +115,7 @@ final class ScimCalculator
             return [null, null];
         }
 
-        $vector = array_values($answers);
+        $vector = array_values(array_intersect_key($answers, $definition->allowedScores()));
         $best = null;
         $bestDistance = PHP_INT_MAX;
 

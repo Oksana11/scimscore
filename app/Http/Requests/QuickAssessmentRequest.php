@@ -7,6 +7,7 @@ use App\Enums\Etiology;
 use App\Enums\Gender;
 use App\Enums\NeurologicalLevel;
 use App\Enums\ScimVersion;
+use App\Http\Requests\Concerns\HasTransferChecklist;
 use App\Rules\NotIdentifying;
 use App\Scoring\ScimDefinition;
 use App\Services\Assessments\PatientSnapshot;
@@ -20,6 +21,8 @@ use Illuminate\Validation\Rule;
  */
 class QuickAssessmentRequest extends FormRequest
 {
+    use HasTransferChecklist;
+
     /**
      * @return array<string, mixed>
      */
@@ -43,7 +46,7 @@ class QuickAssessmentRequest extends FormRequest
             'answers' => ['required', 'array'],
             'answers.*' => ['required', 'integer', 'between:0,15'],
             'accept_terms' => ['accepted'],
-        ];
+        ] + $this->transferRules();
     }
 
     /**

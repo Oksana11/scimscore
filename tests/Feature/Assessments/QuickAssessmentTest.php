@@ -81,6 +81,28 @@ class QuickAssessmentTest extends TestCase
         }
     }
 
+    public function test_scim_iv_quick_assessment_with_transfer_checklist(): void
+    {
+        $html = $this->get('/quick/assessment?version=IV')->assertOk()->getContent();
+        $this->assertStringContainsString('name="transfer_type"', $html);
+        $this->assertStringNotContainsString('Previous · Score', $html);
+
+        $answers = ['q1' => 3, 'q2A' => 2, 'q2B' => 1, 'q3A' => 4, 'q3B' => 2, 'q4' => 3, 'q5' => 10, 'q6' => 11,
+            'q7' => 8, 'q8' => 4, 'q9' => 4, 'q11' => 2, 'q12' => 2, 'q13' => 1, 'q14' => 0];
+
+        $this->post('/quick', $this->payload(['scim_version' => 'IV', 'answers' => $answers]))->assertSessionHasErrors('answers.q10');
+
+        $this->post('/quick', $this->payload([
+            'scim_version' => 'IV', 'answers' => $answers,
+            'transfer_type' => 'wc', 'transfer_marks' => ['0' => '1', '1' => '1', '4' => '1', '5' => '1', '6' => '1'],
+        ]))->assertRedirect();
+
+        $a = Assessment::query()->with('result')->sole();
+        $this->assertSame(60, $a->result->total);
+        $this->assertSame(3, $a->answers['q10']);
+        $this->get('/quick/'.$a->public_id)->assertOk()->assertSee('5 of 9 activities');
+    }
+
     public function test_calculation_is_stored_anonymously_and_shown(): void
     {
         $res = $this->post('/quick', $this->payload());
@@ -191,7 +213,7 @@ class QuickAssessmentTest extends TestCase
 
     public function test_unavailable_version_is_rejected(): void
     {
-        $this->post('/quick', $this->payload(['scim_version' => 'IV']))->assertSessionHasErrors('scim_version');
+        $this->post('/quick', $this->payload(['scim_version' => 'II']))->assertSessionHasErrors('scim_version');
     }
 
     public function test_patient_fields_are_validated(): void

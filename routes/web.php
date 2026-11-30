@@ -74,6 +74,8 @@ Route::middleware(['auth:web', 'active'])->group(function () {
         Route::post('/patients/{patient}/merge', [PatientController::class, 'mergeInto'])->name('patients.merge');
         Route::get('/patients/{patient}/assessments/create', [PatientAssessmentController::class, 'create'])->name('patients.assessments.create');
         Route::post('/patients/{patient}/assessments', [PatientAssessmentController::class, 'store'])->name('patients.assessments.store');
+        Route::post('/patients/{patient}/assessments/draft', [PatientAssessmentController::class, 'saveDraft'])->middleware('throttle:60,1')->name('patients.assessments.draft');
+        Route::delete('/patients/{patient}/assessments/draft', [PatientAssessmentController::class, 'discardDraft'])->name('patients.assessments.draft.destroy');
         Route::get('/patients/{patient}/compare', [AssessmentController::class, 'compare'])->name('patients.compare');
 
         Route::view('/assessments/new', 'assessments.new')->name('assessments.new');
