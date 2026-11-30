@@ -5,12 +5,12 @@ namespace App\Services\Assessments;
 use App\Enums\AssessmentSource;
 use App\Enums\ScimVersion;
 use App\Models\Assessment;
+use App\Models\AssessmentDraft;
 use App\Models\Page;
 use App\Models\Patient;
 use App\Models\User;
 use App\Models\UserConsent;
 use App\Scoring\ScimCalculator;
-use App\Scoring\ScimDefinition;
 use App\Scoring\ScimInput;
 use App\Support\Security\AuditLogger;
 use Carbon\CarbonInterface;
@@ -35,21 +35,26 @@ final class AssessmentRecorder
     /**
      * @param  array<string, mixed>  $details  caregiver_* fields, patient_code, etiology
      */
-    public function recordQuick(ScimVersion $version, array $answers, PatientSnapshot $patient, CarbonInterface $assessedOn, array $details = []): Assessment
+    public function recordQuick(ScimVersion $version, array $answers, PatientSnapshot $patient, CarbonInterface $assessedOn, array $details = [], ?array $transfer = null): Assessment
     {
-        return $this->record(AssessmentSource::Quick, $version, $answers, $patient, $assessedOn, null, null, false, $details);
+        return $this->record(AssessmentSource::Quick, $version, $answers, $patient, $assessedOn, null, null, false, $details, $transfer);
     }
 
     /**
-     * Assessment saved to a patient in the user's account.
+     * Assessment saved to a patient in the user's account. Completing it removes the draft.
      *
      * @param  array<string, mixed>  $answers
+     * @param  array<string, mixed>|null  $transfer  SCIM IV item 10: ['type' => …, 'marks' => …]
      */
-    public function recordForPatient(Patient $patientModel, ScimVersion $version, array $answers, PatientSnapshot $patient, CarbonInterface $assessedOn, User $user): Assessment
+    public function recordForPatient(Patient $patientModel, ScimVersion $version, array $answers, PatientSnapshot $patient, CarbonInterface $assessedOn, User $user, ?array $transfer = null, ?string $examiner = null): Assessment
     {
         $isFirst = ! $patientModel->assessments()->exists();
 
-        return $this->record(AssessmentSource::Account, $version, $answers, $patient, $assessedOn, $user, $patientModel, $isFirst);
+        $assessment = $this->record(AssessmentSource::Account, $version, $answers, $patient, $assessedOn, $user, $patientModel, $isFirst, ['examiner' => $examiner], $transfer);
+
+        AssessmentDraft::query()->where('user_id', $user->id)->where('patient_id', $patientModel->id)->delete();
+
+        return $assessment;
     }
 
     /**
@@ -65,10 +70,12 @@ final class AssessmentRecorder
         ?Patient $patientModel,
         bool $isFirst,
         array $details = [],
+        ?array $transfer = null,
     ): Assessment {
         // Validates answers (throws InvalidScimAnswers) before anything is written.
-        $result = $this->calculator->calculate($version, new ScimInput($answers, $patient->ams, $patient->age, $patient->gender));
-        $clean = array_map('intval', array_intersect_key($answers, array_flip(array_keys(ScimDefinition::for($version)->allowedScores()))));
+        // Scores are always recalculated here: nothing calculated by the browser is trusted.
+        $result = $this->calculator->calculate($version, new ScimInput($answers, $patient->ams, $patient->age, $patient->gender, $transfer));
+        $clean = $result->answers;
 
         $assessment = DB::transaction(function () use ($source, $version, $clean, $patient, $assessedOn, $user, $patientModel, $isFirst, $result, $details) {
             $consent = UserConsent::query()->create([
@@ -77,7 +84,7 @@ final class AssessmentRecorder
                 'accepted_at' => now(),
             ]);
 
-            $allowed = ['caregiver_profession_id', 'caregiver_country_code', 'caregiver_institution_id', 'caregiver_title',
+            $allowed = ['examiner', 'caregiver_profession_id', 'caregiver_country_code', 'caregiver_institution_id', 'caregiver_title',
                 'caregiver_organization', 'caregiver_department', 'patient_code', 'etiology'];
 
             $assessment = Assessment::query()->create(array_intersect_key($details, array_flip($allowed)) + [
@@ -94,6 +101,7 @@ final class AssessmentRecorder
                 'ais' => $patient->ais,
                 'ams' => $patient->ams,
                 'answers' => $clean,
+                'transfer' => $result->transfer,
                 'calc_version' => $result->calcVersion,
             ]);
 

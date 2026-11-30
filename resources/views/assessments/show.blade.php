@@ -13,6 +13,7 @@
                 <p class="page-sub">
                     {{ $assessment->patient->alias }} · <span class="font-mono">{{ $assessment->patient->research_id }}</span> · {{ $assessment->assessed_on->format('j M Y') }}
                     · {{ $assessment->is_first ? 'First assessment' : 'Follow-up' }}
+                    @if ($assessment->examiner) · Examiner: {{ $assessment->examiner }} @endif
                 </p>
             </div>
             <div class="flex flex-wrap gap-2 print:hidden">

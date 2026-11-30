@@ -8,6 +8,7 @@ use App\Enums\ScimVersion;
 use App\Models\Patient;
 use App\Scoring\ScimDefinition;
 use App\Services\Assessments\PatientSnapshot;
+use App\Http\Requests\Concerns\HasTransferChecklist;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Carbon;
 use Illuminate\Validation\Rule;
@@ -18,6 +19,8 @@ use Illuminate\Validation\Rule;
  */
 class PatientAssessmentRequest extends FormRequest
 {
+    use HasTransferChecklist;
+
     /**
      * @return array<string, mixed>
      */
@@ -40,7 +43,15 @@ class PatientAssessmentRequest extends FormRequest
             'answers' => ['required', 'array'],
             'answers.*' => ['required', 'integer', 'between:0,15'],
             'accept_terms' => ['accepted'],
-        ];
+            'examiner' => ['nullable', 'string', 'max:100'],
+        ] + $this->transferRules();
+    }
+
+    public function examiner(): ?string
+    {
+        $examiner = trim((string) $this->validated('examiner'));
+
+        return $examiner === '' ? null : $examiner;
     }
 
     public function version(): ScimVersion

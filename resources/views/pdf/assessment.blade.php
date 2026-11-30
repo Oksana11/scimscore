@@ -21,6 +21,7 @@
 
 <table>
     <tr><th>Assessment date</th><td>{{ $assessment->assessed_on->format('d M Y') }}</td>
+    @if ($assessment->examiner)<tr><th>Examiner</th><td>{{ $assessment->examiner }}</td></tr>@endif
         <th>Gender / age</th><td>{{ $assessment->gender->label() }}, {{ $assessment->age }} y</td></tr>
     <tr><th>Neurological level</th><td>{{ $assessment->nli?->value ?? '—' }}</td>
         <th>AIS / AMS</th><td>{{ $assessment->ais?->value ?? '—' }} / {{ $assessment->ams ?? '—' }}</td></tr>
@@ -47,7 +48,7 @@
             <tr>
                 <td>{{ $item['number'] }}. {{ isset($item['group']) ? \Illuminate\Support\Str::before($item['group'], ' (').' — ' : '' }}{{ \Illuminate\Support\Str::limit($item['title'], 70) }}</td>
                 <td class="num">{{ $score }}</td>
-                <td>{{ collect($item['options'])->firstWhere('score', $score)['label'] ?? '—' }}</td>
+                <td>{{ isset($item['options']) ? (collect($item['options'])->firstWhere('score', $score)['label'] ?? '—') : ($assessment->transferSummary() ?? '—') }}</td>
             </tr>
         @endforeach
     @endforeach

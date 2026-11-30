@@ -24,6 +24,7 @@ return [
     'retention' => [
         'otp_days' => 1,
         'support_days' => 730,
+        'draft_days' => (int) env('SCIM_DRAFT_RETENTION_DAYS', 90),
         'audit_days' => 730,
     ],
 

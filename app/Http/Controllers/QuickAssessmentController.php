@@ -140,10 +140,11 @@ class QuickAssessmentController extends Controller
                 $request->snapshot(),
                 $request->assessedOn(),
                 $request->details($caregiver),
+                $request->transfer(),
             );
         } catch (InvalidScimAnswers $e) {
             return back()->withInput()->withErrors(
-                collect($e->errors)->mapWithKeys(fn ($msg, $key) => ["answers.{$key}" => $msg])->all()
+                collect($e->errors)->mapWithKeys(fn ($msg, $key) => ['answers.'.($key === 'transfer' ? 'q10' : $key) => $msg])->all()
             );
         }
 

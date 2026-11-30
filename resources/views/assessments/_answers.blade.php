@@ -6,7 +6,7 @@
             @foreach ($section['items'] as $item)
                 @php
                     $score = $assessment->answers[$item['key']] ?? null;
-                    $label = collect($item['options'])->firstWhere('score', $score)['label'] ?? '—';
+                    $label = isset($item['options']) ? (collect($item['options'])->firstWhere('score', $score)['label'] ?? '—') : ($assessment->transferSummary() ?? '—');
                     $name = isset($item['group']) ? \Illuminate\Support\Str::before($item['group'], ' (').' — '.mb_strtolower($item['title']) : \Illuminate\Support\Str::before($item['title'], ' (');
                 @endphp
                 <div class="flex items-start justify-between gap-3 border-b border-line py-2.5 text-[15px]" title="{{ $label }}">

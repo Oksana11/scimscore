@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\AssessmentDraft;
 use App\Models\AuditLog;
 use App\Models\Setting;
 use App\Models\SupportMessage;
@@ -27,6 +28,7 @@ class DataPrune extends Command
             'sessions' => DB::table('sessions')->where('last_activity', '<', $now->copy()->subMinutes((int) config('session.lifetime'))->getTimestamp()),
             'cache' => DB::table('cache')->where('expiration', '<', $now->getTimestamp()),
             'support_messages' => SupportMessage::query()->where('created_at', '<', $now->copy()->subDays($r['support_days'])),
+            'assessment_drafts' => AssessmentDraft::query()->where('updated_at', '<', $now->copy()->subDays($r['draft_days'])),
         ];
 
         $counts = [];

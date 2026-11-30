@@ -29,7 +29,11 @@ final class AssessmentExporter
 
     public const MODE_ADMIN = 'admin';
 
+    /** SCIM III item answers (columns V1–V19). */
     private const ITEM_KEYS = ['v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8', 'v9', 'v10', 'v11', 'v12', 'v13', 'v14', 'v15', 'v16', 'v17', 'v18', 'v19'];
+
+    /** SCIM IV item answers (columns Q1–Q14; Q10 is the computed transfer score). */
+    private const IV_KEYS = ['q1', 'q2A', 'q2B', 'q3A', 'q3B', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9', 'q10', 'q11', 'q12', 'q13', 'q14'];
 
     /**
      * @param  iterable<Assessment>  $assessments  with result (+ patient; + user.profile relations for admin)
@@ -97,6 +101,8 @@ final class AssessmentExporter
             },
             ['Assessment date', 'SCIM version', 'Type', 'Gender', 'Year of birth', 'Age', 'Neurological level', 'AIS', 'AMS', 'Etiology'],
             array_map('strtoupper', self::ITEM_KEYS),
+            array_map('strtoupper', self::IV_KEYS),
+            ['Q10 patient type', 'Q10 activities 1–9 (1 = independent)'],
             ['Self-care', 'Respiration & sphincter', 'Mobility', 'SCIM total', 'SCI-ARMI', 'Grade', 'Algorithm'],
         );
     }
@@ -124,7 +130,10 @@ final class AssessmentExporter
             default => [$a->patient_code],
         };
 
-        $items = array_map(fn ($k) => isset($a->answers[$k]) ? (int) $a->answers[$k] : null, self::ITEM_KEYS);
+        $items = array_map(fn ($k) => isset($a->answers[$k]) ? (int) $a->answers[$k] : null, [...self::ITEM_KEYS, ...self::IV_KEYS]);
+        $transfer = is_array($a->transfer)
+            ? [$a->transfer['type'], implode('', array_map(fn ($m) => $m ? '1' : '0', $a->transfer['marks']))]
+            : [null, null];
 
         return array_merge($prefix, [
             $a->assessed_on->toDateString(),
@@ -137,7 +146,7 @@ final class AssessmentExporter
             $a->ais?->value,
             $a->ams,
             $a->etiology?->label(),
-        ], $items, [
+        ], $items, $transfer, [
             $r->self_care,
             $r->respiration_sphincter,
             $r->mobility,

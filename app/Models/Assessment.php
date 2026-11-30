@@ -25,7 +25,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
  */
 #[Fillable([
     'source', 'user_id', 'patient_id', 'consent_id', 'scim_version', 'assessed_on', 'is_first',
-    'gender', 'age', 'nli', 'ais', 'ams', 'answers', 'calc_version',
+    'gender', 'age', 'nli', 'ais', 'ams', 'examiner', 'answers', 'transfer', 'calc_version',
     'access_token_hash', 'access_expires_at', 'legacy_ref',
     'caregiver_profession_id', 'caregiver_country_code', 'caregiver_institution_id',
     'caregiver_title', 'caregiver_organization', 'caregiver_department', 'patient_code', 'etiology',
@@ -50,6 +50,8 @@ class Assessment extends Model
             'ais' => AisGrade::class,
             'ams' => 'integer',
             'answers' => 'encrypted:array',
+            'transfer' => 'encrypted:array',
+            'examiner' => 'encrypted',
             'access_expires_at' => 'datetime',
             'patient_code' => 'encrypted',
             'etiology' => Etiology::class,
@@ -66,6 +68,21 @@ class Assessment extends Model
     public function scopeOwnedBy(Builder $query, User $user): void
     {
         $query->where($this->qualifyColumn('user_id'), $user->id);
+    }
+
+    /**
+     * SCIM IV item 10 in words, e.g. "Patient in WC: Transfer — 5 of 9 activities".
+     */
+    public function transferSummary(): ?string
+    {
+        if ($this->transfer === null) {
+            return null;
+        }
+
+        $item = \App\Scoring\ScimDefinition::for($this->scim_version)->transferItem();
+        $label = collect($item['patient_types'] ?? [])->firstWhere('key', $this->transfer['type'])['label'] ?? $this->transfer['type'];
+
+        return $label.' — '.count(array_filter($this->transfer['marks'])).' of '.count($this->transfer['marks']).' activities';
     }
 
     /** @return BelongsTo<User, $this> */

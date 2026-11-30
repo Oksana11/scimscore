@@ -75,6 +75,9 @@ final class ScimDefinition
         $out = [];
         foreach ($this->sections() as $section) {
             foreach ($section['items'] as $item) {
+                if (! isset($item['options'])) {
+                    continue; // computed item (SCIM IV transfers)
+                }
                 $out[$item['key']] = array_map(fn ($o) => (int) $o['score'], $item['options']);
             }
         }
@@ -93,6 +96,75 @@ final class ScimDefinition
         }
 
         return $out;
+    }
+
+    /**
+     * Number of questionnaire items as printed on the form (2A/2B count as one item).
+     */
+    public function itemCount(): int
+    {
+        $numbers = [];
+        foreach ($this->sections() as $section) {
+            foreach ($section['items'] as $item) {
+                $numbers[rtrim((string) $item['number'], 'AB')] = true;
+            }
+        }
+
+        return count($numbers);
+    }
+
+    /**
+     * Number of answers needed to complete the form (each A/B part, and item 10's patient type).
+     */
+    public function answerCount(): int
+    {
+        return count($this->allowedScores()) + ($this->transferItem() !== null ? 1 : 0);
+    }
+
+    /**
+     * SCIM IV item 10: scored from a checklist of 9 activities, not chosen directly.
+     *
+     * @return array<string, mixed>|null
+     */
+    public function transferItem(): ?array
+    {
+        foreach ($this->sections() as $section) {
+            foreach ($section['items'] as $item) {
+                if (($item['type'] ?? null) === 'transfer') {
+                    return $item;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @param  array<mixed>|null  $transfer  ['type' => wc|walk, 'marks' => 9 booleans]
+     * @return array{type: string, marks: list<bool>}
+     *
+     * @throws InvalidScimAnswers
+     */
+    public function validateTransfer(?array $transfer): array
+    {
+        $item = $this->transferItem();
+        if ($item === null) {
+            throw new InvalidScimAnswers(['transfer' => 'not part of this questionnaire']);
+        }
+
+        $types = array_column($item['patient_types'], 'key');
+        $type = $transfer['type'] ?? null;
+        if (! is_string($type) || ! in_array($type, $types, true)) {
+            throw new InvalidScimAnswers([$item['key'] => 'choose a patient type']);
+        }
+
+        $marks = $transfer['marks'] ?? [];
+        if (! is_array($marks) || ! array_is_list($marks) || count($marks) !== count($item['score_map']) - 1
+            || array_filter($marks, fn ($m) => ! is_bool($m)) !== []) {
+            throw new InvalidScimAnswers([$item['key'] => 'invalid activity marks']);
+        }
+
+        return ['type' => $type, 'marks' => $marks];
     }
 
     /**

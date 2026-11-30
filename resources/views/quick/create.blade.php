@@ -9,7 +9,7 @@
         <div class="mt-3 flex flex-wrap items-start justify-between gap-4">
             <div>
                 <h1 class="page-title">Quick Assessment</h1>
-                <p class="page-sub">SCIM {{ $version->value }} · {{ count($definition->allowedScores()) }} items · 0–100 · {{ now()->format('j M Y') }} · not linked to a patient</p>
+                <p class="page-sub">SCIM {{ $version->value }} · {{ $definition->itemCount() }} items · 0–100 · {{ now()->format('j M Y') }} · not linked to a patient</p>
             </div>
             @include('assessments._version-toggle', ['url' => fn ($v) => route('quick.assessment', ['version' => $v->value])])
         </div>
