@@ -5,6 +5,7 @@ namespace App\Services\Export;
 use App\Models\Assessment;
 use App\Scoring\ScimDefinition;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Barryvdh\DomPDF\PDF as DomPdf;
 use Illuminate\Http\Response;
 use OpenSpout\Common\Entity\Cell\NumericCell;
 use OpenSpout\Common\Entity\Cell\StringCell;
@@ -71,10 +72,23 @@ final class AssessmentExporter
 
     public function pdf(Assessment $assessment, string $filename): Response
     {
+        return $this->assessmentPdf($assessment)->download($filename);
+    }
+
+    /**
+     * PDF of one assessment as bytes (email attachment).
+     */
+    public function pdfContent(Assessment $assessment): string
+    {
+        return $this->assessmentPdf($assessment)->output();
+    }
+
+    private function assessmentPdf(Assessment $assessment): DomPdf
+    {
         return Pdf::loadView('pdf.assessment', [
             'assessment' => $assessment,
             'definition' => ScimDefinition::for($assessment->scim_version),
-        ])->setPaper('a4')->download($filename);
+        ])->setPaper('a4');
     }
 
     /**

@@ -2,10 +2,12 @@
 
 namespace Tests\Feature\Assessments;
 
+use App\Mail\AssessmentResultMail;
 use App\Models\Assessment;
 use App\Models\AssessmentDraft;
 use App\Models\Patient;
 use App\Models\User;
+use App\Scoring\ScimDefinition;
 use App\Services\Export\AssessmentExporter;
 use App\Services\Privacy\DataEraser;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -228,5 +230,31 @@ class ScimIvTest extends TestCase
         $this->assertSame('wc', $row['Q10 patient type']);
         $this->assertSame('110011100', $row['Q10 activities 1–9 (1 = independent)']);
         $this->assertSame(60, $row['SCIM total']);
+    }
+
+    public function test_result_email_has_all_answers_and_the_pdf(): void
+    {
+        [$user, $patient] = $this->doctorWithPatient();
+        $this->actingAs($user)->post($this->url($patient), $this->form())->assertRedirect();
+        $a = Assessment::query()->with(['result', 'patient'])->sole();
+
+        $mail = new AssessmentResultMail($a);
+        $html = $mail->render();
+
+        $this->assertStringContainsString('Answers', $html);
+        $this->assertStringContainsString('10. Transfers', $html);
+        $this->assertStringContainsString('Patient in WC: Transfer — 5 of 9 activities', $html);
+        $this->assertStringContainsString('Examiner', $html);
+        $this->assertStringNotContainsString('SCIM grade', $html); // no A–H grade for SCIM IV
+        foreach (ScimDefinition::for($a->scim_version)->allowedScores() as $key => $_) {
+            $item = collect(ScimDefinition::for($a->scim_version)->sections())->flatMap(fn ($s) => $s['items'])->firstWhere('key', $key);
+            $label = collect($item['options'])->firstWhere('score', $a->answers[$key])['label'];
+            $this->assertStringContainsString(e($label), $html, $key);
+        }
+
+        $attachments = $mail->attachments();
+        $this->assertCount(1, $attachments);
+        $this->assertSame('scim-iv-20250601.pdf', $attachments[0]->as);
+        $this->assertSame('application/pdf', $attachments[0]->mime);
     }
 }
