@@ -1,16 +1,18 @@
 {
-  "version": "IV",
-  "title": "Spinal Cord Independence Measure, version IV",
-  "source": "scimscore.com Drupal webform (webform_component), 2012",
+  "version": "III",
+  "title": "Spinal Cord Independence Measure, version III",
+  "source": "Texts: SCIM_Questionnaire.html mockup (customer, 30 Nov 2026); scores and grade references: original scimscore.com",
   "sections": [
     {
       "key": "self_care",
       "title": "Self-Care",
+      "max": 20,
       "items": [
         {
           "key": "v1",
           "number": "1",
-          "title": "Feeding (cutting, opening containers, pouring, bringing food to mouth, holding cup with fluid)",
+          "title": "Feeding",
+          "description": "Cutting, opening containers, pouring, bringing food to mouth, holding cup with fluid",
           "options": [
             {
               "score": 0,
@@ -34,7 +36,8 @@
           "key": "v2",
           "number": "2A",
           "title": "Upper body",
-          "group": "Bathing (soaping, washing, drying body and head, manipulating water tap)",
+          "group": "Bathing",
+          "group_description": "Soaping, washing, drying body and head, manipulating water tap",
           "options": [
             {
               "score": 0,
@@ -50,7 +53,7 @@
             },
             {
               "score": 3,
-              "label": "Washes independently; does not require adaptive devices or specific setting (not customary for healthy people) (adss)"
+              "label": "Washes independently; does not require adaptive devices or specific setting"
             }
           ]
         },
@@ -58,7 +61,8 @@
           "key": "v3",
           "number": "2B",
           "title": "Lower body",
-          "group": "Bathing (soaping, washing, drying body and head, manipulating water tap)",
+          "group": "Bathing",
+          "group_description": "Soaping, washing, drying body and head, manipulating water tap",
           "options": [
             {
               "score": 0,
@@ -70,11 +74,11 @@
             },
             {
               "score": 2,
-              "label": "Washes independently with adaptive devices or in a specific setting (adss)"
+              "label": "Washes independently with adaptive devices or in a specific setting"
             },
             {
               "score": 3,
-              "label": "Washes independently; does not require adaptive devices (adss) or specific setting"
+              "label": "Washes independently; does not require adaptive devices or specific setting"
             }
           ]
         },
@@ -82,7 +86,8 @@
           "key": "v4",
           "number": "3A",
           "title": "Upper body",
-          "group": "Dressing (clothes, shoes, permanent orthoses: dressing, wearing, undressing).",
+          "group": "Dressing",
+          "group_description": "Clothes, shoes and permanent orthoses: dressing, wearing, undressing",
           "options": [
             {
               "score": 0,
@@ -90,19 +95,19 @@
             },
             {
               "score": 1,
-              "label": "Requires partial assistance with clothes without buttons, zippers or laces (cwobzl)"
+              "label": "Requires partial assistance with clothes without buttons, zippers or laces (CWOBZL)"
             },
             {
               "score": 2,
-              "label": "Independent with cwobzl; requires adaptive devices and/or specific settings (adss)"
+              "label": "Independent with CWOBZL; requires adaptive devices and/or specific settings (ADSS)"
             },
             {
               "score": 3,
-              "label": "Independent with cwobzl; does not require adss; needs assistance or adss only for bzl"
+              "label": "Independent with CWOBZL; does not require ADSS; needs assistance or ADSS only for buttons, zippers or laces (BZL)"
             },
             {
               "score": 4,
-              "label": "Dresses (any cloth) independently; does not require adaptive devices or specific setting"
+              "label": "Dresses any clothing independently; does not require adaptive devices or specific setting"
             }
           ]
         },
@@ -110,7 +115,8 @@
           "key": "v5",
           "number": "3B",
           "title": "Lower body",
-          "group": "Dressing (clothes, shoes, permanent orthoses: dressing, wearing, undressing).",
+          "group": "Dressing",
+          "group_description": "Clothes, shoes and permanent orthoses: dressing, wearing, undressing",
           "options": [
             {
               "score": 0,
@@ -118,26 +124,27 @@
             },
             {
               "score": 1,
-              "label": "Requires partial assistance with clothes without buttons, zippers or laces (cwobzl)"
+              "label": "Requires partial assistance with CWOBZL"
             },
             {
               "score": 2,
-              "label": "Independent with cwobzl; requires adaptive devices and/or specific settings (adss)"
+              "label": "Independent with CWOBZL; requires ADSS"
             },
             {
               "score": 3,
-              "label": "Independent with cwobzl without adss; needs assistance or adss only for bzl"
+              "label": "Independent with CWOBZL without ADSS; needs assistance or ADSS only for BZL"
             },
             {
               "score": 4,
-              "label": "Dresses (any cloth) independently; does not require adaptive devices or specific setting"
+              "label": "Dresses any clothing independently; does not require adaptive devices or specific setting"
             }
           ]
         },
         {
           "key": "v6",
           "number": "4",
-          "title": "Grooming (washing hands and face, brushing teeth, combing hair, shaving, applying makeup)",
+          "title": "Grooming",
+          "description": "Washing hands and face, brushing teeth, combing hair, shaving, applying makeup",
           "options": [
             {
               "score": 0,
@@ -157,12 +164,12 @@
             }
           ]
         }
-      ],
-      "max": 20
+      ]
     },
     {
       "key": "respiration_sphincter",
       "title": "Respiration and Sphincter Management",
+      "max": 40,
       "items": [
         {
           "key": "v7",
@@ -179,11 +186,11 @@
             },
             {
               "score": 4,
-              "label": "Breathes independently with TT; requires little assistance in coughing or TT managemen"
+              "label": "Breathes independently with TT; requires little assistance in coughing or TT management"
             },
             {
               "score": 6,
-              "label": "Breathes independently without TT; requires oxygen, much assistance in coughing, a mask (e.g., peep) or IAV (bipap)"
+              "label": "Breathes independently without TT; requires oxygen, much assistance in coughing, a mask (e.g., PEEP) or IAV (BiPAP)"
             },
             {
               "score": 8,
@@ -198,7 +205,7 @@
         {
           "key": "v8",
           "number": "6",
-          "title": "Sphincter Management - Bladder",
+          "title": "Sphincter Management — Bladder",
           "options": [
             {
               "score": 0,
@@ -206,11 +213,11 @@
             },
             {
               "score": 3,
-              "label": "Residual urine volume (RUV) > 100cc; no regular catheterization or assisted intermittent catheterization"
+              "label": "Residual urine volume (RUV) > 100 cc; no regular catheterization or assisted intermittent catheterization"
             },
             {
               "score": 6,
-              "label": "RUV < 100cc or intermittent self-catheterization; needs assistance for applying drainage instrument"
+              "label": "RUV < 100 cc or intermittent self-catheterization; needs assistance for applying drainage instrument"
             },
             {
               "score": 9,
@@ -222,18 +229,18 @@
             },
             {
               "score": 13,
-              "label": "RUV <100cc; needs only external urine drainage; no assistance is required for drainage"
+              "label": "RUV < 100 cc; needs only external urine drainage; no assistance is required for drainage"
             },
             {
               "score": 15,
-              "label": "RUV <100cc; continent; does not use external drainage instrument"
+              "label": "RUV < 100 cc; continent; does not use external drainage instrument"
             }
           ]
         },
         {
           "key": "v9",
           "number": "7",
-          "title": "Sphincter Management - Bowel",
+          "title": "Sphincter Management — Bowel",
           "options": [
             {
               "score": 0,
@@ -241,7 +248,7 @@
             },
             {
               "score": 5,
-              "label": "Regular timing, but requires assistance (e.g., for applying suppository); rare accidents (less than twice a month)"
+              "label": "Regular timing, but requires assistance (e.g., applying suppository); rare accidents (less than twice a month)"
             },
             {
               "score": 8,
@@ -256,7 +263,8 @@
         {
           "key": "v10",
           "number": "8",
-          "title": "Use of Toilet (perineal hygiene, adjustment of clothes before/after, use of napkins or diapers)",
+          "title": "Use of Toilet",
+          "description": "Perineal hygiene, adjustment of clothes before/after, use of napkins or diapers",
           "options": [
             {
               "score": 0,
@@ -280,22 +288,21 @@
             }
           ]
         }
-      ],
-      "max": 40
+      ]
     },
     {
       "key": "mobility",
       "title": "Mobility",
+      "max": 40,
       "items": [
         {
           "key": "v11",
           "number": "9",
           "title": "Mobility in Bed and Action to Prevent Pressure Sores",
-          "subsection": "Room and toilet",
           "options": [
             {
               "score": 0,
-              "label": "Needs assistance in all activities: turning upper body in bed, turning lower body in bed,sitting up in bed, doing push-ups in wheelchair, with or without adaptive devices, but not with electric aids"
+              "label": "Needs assistance in all activities: turning upper body in bed, turning lower body in bed, sitting up in bed, doing push-ups in wheelchair, with or without adaptive devices, but not with electric aids"
             },
             {
               "score": 2,
@@ -307,15 +314,15 @@
             },
             {
               "score": 6,
-              "label": "Performs all the bed mobility and pressure release activities independently"
+              "label": "Performs all bed mobility and pressure-release activities independently"
             }
           ]
         },
         {
           "key": "v12",
           "number": "10",
-          "title": "Transfers: bed-wheelchair (locking wheelchair, lifting footrests, removing and adjusting arm rests, transferring, lifting feet)",
-          "subsection": "Room and toilet",
+          "title": "Transfers: bed–wheelchair",
+          "description": "Locking wheelchair, lifting footrests, removing and adjusting armrests, transferring, lifting feet",
           "options": [
             {
               "score": 0,
@@ -323,7 +330,7 @@
             },
             {
               "score": 1,
-              "label": "Needs partial assistance and/or supervision, and/or adaptive devices (e.g., sliding board)"
+              "label": "Needs partial assistance and/or supervision and/or adaptive devices (e.g., sliding board)"
             },
             {
               "score": 2,
@@ -334,8 +341,8 @@
         {
           "key": "v13",
           "number": "11",
-          "title": "Transfers: wheelchair-toilet-tub (if uses toilet wheelchair: transfers to and from; if uses regular wheelchair: locking wheelchair, lifting footrests, removing and adjusting armrests, transferring, lifting feet)",
-          "subsection": "Room and toilet",
+          "title": "Transfers: wheelchair–toilet–tub",
+          "description": "If using toilet wheelchair: transfers to and from. If using regular wheelchair: locking wheelchair, lifting footrests, removing and adjusting armrests, transferring, lifting feet",
           "options": [
             {
               "score": 0,
@@ -343,7 +350,7 @@
             },
             {
               "score": 1,
-              "label": "Needs partial assistance and/or supervision, and/or adaptive devices (e.g., grab-bars)"
+              "label": "Needs partial assistance and/or supervision and/or adaptive devices (e.g., grab-bars)"
             },
             {
               "score": 2,
@@ -355,7 +362,6 @@
           "key": "v14",
           "number": "12",
           "title": "Mobility Indoors",
-          "subsection": "Indoors and outdoors, on even surface",
           "options": [
             {
               "score": 0,
@@ -398,8 +404,7 @@
         {
           "key": "v15",
           "number": "13",
-          "title": "Mobility for Moderate Distances (10-100 meters)",
-          "subsection": "Indoors and outdoors, on even surface",
+          "title": "Mobility for Moderate Distances (10–100 meters)",
           "options": [
             {
               "score": 0,
@@ -443,7 +448,6 @@
           "key": "v16",
           "number": "14",
           "title": "Mobility Outdoors (more than 100 meters)",
-          "subsection": "Indoors and outdoors, on even surface",
           "options": [
             {
               "score": 0,
@@ -467,7 +471,7 @@
             },
             {
               "score": 5,
-              "label": "Walks with crutches or two canes (reciprocal waking)"
+              "label": "Walks with crutches or two canes (reciprocal walking)"
             },
             {
               "score": 6,
@@ -487,7 +491,6 @@
           "key": "v17",
           "number": "15",
           "title": "Stair Management",
-          "subsection": "Indoors and outdoors, on even surface",
           "options": [
             {
               "score": 0,
@@ -510,8 +513,8 @@
         {
           "key": "v18",
           "number": "16",
-          "title": "Transfers: wheelchair-car (approaching car, locking wheelchair, removing arm- and footrests, transferring to and from car, bring wheelchair into and out of car)",
-          "subsection": "Indoors and outdoors, on even surface",
+          "title": "Transfers: wheelchair–car",
+          "description": "Approaching car, locking wheelchair, removing arm- and footrests, transferring to and from car, bringing wheelchair into and out of car",
           "options": [
             {
               "score": 0,
@@ -523,15 +526,14 @@
             },
             {
               "score": 2,
-              "label": "Transfers independent; does not require adaptive devices (or does not require wheelchair)"
+              "label": "Transfers independently; does not require adaptive devices (or does not require wheelchair)"
             }
           ]
         },
         {
           "key": "v19",
           "number": "17",
-          "title": "Transfers: ground-wheelchair",
-          "subsection": "Indoors and outdoors, on even surface",
+          "title": "Transfers: ground–wheelchair",
           "options": [
             {
               "score": 0,
@@ -539,12 +541,11 @@
             },
             {
               "score": 1,
-              "label": "Transfers independent with or without adaptive devices (or does not require wheelchair)"
+              "label": "Transfers independently with or without adaptive devices (or does not require wheelchair)"
             }
           ]
         }
-      ],
-      "max": 40
+      ]
     }
   ],
   "grade_reference": {
