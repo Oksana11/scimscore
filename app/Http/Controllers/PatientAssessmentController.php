@@ -25,9 +25,9 @@ class PatientAssessmentController extends Controller
         Gate::authorize('view', $patient);
         Gate::authorize('create', [Assessment::class, $patient]);
 
-        $version = ScimVersion::tryFrom((string) $request->query('version', 'IV')) ?? ScimVersion::IV;
+        $version = ScimVersion::tryFrom((string) $request->query('version', 'III')) ?? ScimVersion::III;
         if (! ScimDefinition::isAvailable($version)) {
-            $version = ScimVersion::IV;
+            $version = ScimVersion::III;
         }
 
         $last = $patient->assessments()->latest('assessed_on')->latest('id')->first();
