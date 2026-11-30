@@ -22,7 +22,7 @@
     <div class="flex flex-wrap gap-2">
         @foreach ($item['patient_types'] as $pt)
             <label class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-line px-4 py-2 text-[15px] font-medium text-slate-700 hover:bg-slate-50 has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50 has-[:checked]:text-ink">
-                <input type="radio" class="size-4 accent-brand" name="transfer_type" value="{{ $pt['key'] }}" data-transfer-type @checked($type === $pt['key']) required>
+                <input type="radio" class="size-4 shrink-0 accent-brand" name="transfer_type" value="{{ $pt['key'] }}" data-transfer-type @checked($type === $pt['key']) required>
                 {{ $pt['label'] }}
             </label>
         @endforeach
@@ -64,7 +64,7 @@
                                 @endforeach
                                 <td class="p-0 text-center">
                                     <label class="flex min-h-10 min-w-11 cursor-pointer items-center justify-center">
-                                        <input type="checkbox" class="size-5 accent-brand" name="transfer_marks[{{ $i }}]" value="1" data-transfer-mark
+                                        <input type="checkbox" class="size-5 shrink-0 accent-brand" name="transfer_marks[{{ $i }}]" value="1" data-transfer-mark
                                                aria-label="Independent: {{ $activity }}" @checked($active && ($marks[$i] ?? false)) @disabled(! $active)>
                                     </label>
                                 </td>
