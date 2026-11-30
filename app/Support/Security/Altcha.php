@@ -34,7 +34,7 @@ final class Altcha
         $parameters = [
             'algorithm' => self::ALGORITHM,
             'cost' => 1,
-            'expiresAt' => time() + (int) config('scim.altcha.ttl', 600),
+            'expiresAt' => now()->getTimestamp() + (int) config('scim.altcha.ttl', 600),
             'keyLength' => self::KEY_LENGTH,
             'keyPrefix' => substr(self::derive($salt, $nonce, $counter), 0, self::KEY_LENGTH),
             'nonce' => $nonce,
@@ -65,7 +65,7 @@ final class Altcha
         if (array_keys($p) !== self::PARAMETER_KEYS || ! hash_equals(self::sign($p), $signature)) {
             return false; // not issued by us, or altered
         }
-        if ($p['expiresAt'] < time() || $counter < 0 || $counter > 0xFFFFFFFF) {
+        if ($p['expiresAt'] < now()->getTimestamp() || $counter < 0 || $counter > 0xFFFFFFFF) {
             return false;
         }
 
@@ -75,7 +75,7 @@ final class Altcha
         }
 
         // One use per challenge (until it expires anyway).
-        return Cache::add('altcha:used:'.$p['nonce'], true, max(1, $p['expiresAt'] - time()));
+        return Cache::add('altcha:used:'.$p['nonce'], true, max(1, $p['expiresAt'] - now()->getTimestamp()));
     }
 
     private static function derive(string $saltHex, string $nonceHex, int $counter): string
