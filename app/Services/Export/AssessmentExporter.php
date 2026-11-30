@@ -2,6 +2,7 @@
 
 namespace App\Services\Export;
 
+use App\Enums\ScimVersion;
 use App\Models\Assessment;
 use App\Scoring\ScimDefinition;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -39,18 +40,20 @@ final class AssessmentExporter
     /**
      * @param  iterable<Assessment>  $assessments  with result (+ patient; + user.profile relations for admin)
      */
-    public function xlsx(iterable $assessments, string $filename, string $mode = self::MODE_USER): StreamedResponse
+    public function xlsx(iterable $assessments, string $filename, string $mode = self::MODE_USER, ?array $versions = null): StreamedResponse
     {
-        return response()->streamDownload(function () use ($assessments, $mode) {
+        $versions = $this->versions($versions);
+
+        return response()->streamDownload(function () use ($assessments, $mode, $versions) {
             $writer = new Writer;
             $writer->openToFile('php://output');
             $writer->getCurrentSheet()->setName('Assessments');
-            $writer->addRow(Row::fromValues($this->header($mode), (new Style)->setFontBold()));
+            $writer->addRow(Row::fromValues($this->header($mode, $versions), (new Style)->setFontBold()));
 
             foreach ($assessments as $a) {
                 $writer->addRow(new Row(array_map(
                     fn ($v) => is_int($v) || is_float($v) ? new NumericCell($v, null) : new StringCell((string) $v, null),
-                    $this->values($a, $mode),
+                    $this->values($a, $mode, $versions),
                 )));
             }
 
@@ -61,11 +64,13 @@ final class AssessmentExporter
     /**
      * @param  iterable<Assessment>  $assessments
      */
-    public function csv(iterable $assessments, string $filename, string $mode = self::MODE_ADMIN): StreamedResponse
+    public function csv(iterable $assessments, string $filename, string $mode = self::MODE_ADMIN, ?array $versions = null): StreamedResponse
     {
-        return CsvWriter::download($filename, $this->header($mode), (function () use ($assessments, $mode) {
+        $versions = $this->versions($versions);
+
+        return CsvWriter::download($filename, $this->header($mode, $versions), (function () use ($assessments, $mode, $versions) {
             foreach ($assessments as $a) {
-                yield $this->values($a, $mode);
+                yield $this->values($a, $mode, $versions);
             }
         })());
     }
@@ -103,10 +108,39 @@ final class AssessmentExporter
     }
 
     /**
+     * Versions whose item columns go into the file: only those present in it
+     * (SCIM III: V1–V19 and Grade; SCIM IV: Q1–Q14 and item 10 details). Null = all.
+     *
+     * @param  iterable<ScimVersion|string>|null  $versions
+     * @return list<ScimVersion>
+     */
+    public function versions(?iterable $versions): array
+    {
+        if ($versions === null) {
+            return ScimVersion::cases();
+        }
+
+        $out = [];
+        foreach ($versions as $v) {
+            $v = $v instanceof ScimVersion ? $v : ScimVersion::tryFrom((string) $v);
+            if ($v !== null) {
+                $out[$v->value] = $v;
+            }
+        }
+
+        return array_values($out) ?: ScimVersion::cases();
+    }
+
+    /**
+     * @param  list<ScimVersion>|null  $versions
      * @return list<string>
      */
-    public function header(string $mode): array
+    public function header(string $mode, ?array $versions = null): array
     {
+        $versions = $this->versions($versions);
+        $iii = in_array(ScimVersion::III, $versions, true);
+        $iv = in_array(ScimVersion::IV, $versions, true);
+
         return array_merge(
             match ($mode) {
                 self::MODE_USER => ['System ID', 'Research ID'],
@@ -114,18 +148,25 @@ final class AssessmentExporter
                 default => ['Patient code'],
             },
             ['Assessment date', 'SCIM version', 'Type', 'Gender', 'Year of birth', 'Age', 'Neurological level', 'AIS', 'AMS', 'Etiology'],
-            array_map('strtoupper', self::ITEM_KEYS),
-            array_map('strtoupper', self::IV_KEYS),
-            ['Q10 patient type', 'Q10 activities 1–9 (1 = independent)'],
-            ['Self-care', 'Respiration & sphincter', 'Mobility', 'SCIM total', 'SCI-ARMI', 'Grade', 'Algorithm'],
+            $iii ? array_map('strtoupper', self::ITEM_KEYS) : [],
+            $iv ? array_map('strtoupper', self::IV_KEYS) : [],
+            $iv ? ['Q10 patient type', 'Q10 activities 1–9 (1 = independent)'] : [],
+            ['Self-care', 'Respiration & sphincter', 'Mobility', 'SCIM total', 'SCI-ARMI'],
+            $iii ? ['Grade'] : [],
+            ['Algorithm'],
         );
     }
 
     /**
+     * @param  list<ScimVersion>|null  $versions  same as for header()
      * @return list<int|float|string|null>
      */
-    public function values(Assessment $a, string $mode): array
+    public function values(Assessment $a, string $mode, ?array $versions = null): array
     {
+        $versions = $this->versions($versions);
+        $iii = in_array(ScimVersion::III, $versions, true);
+        $iv = in_array(ScimVersion::IV, $versions, true);
+
         $r = $a->result;
         $profile = $mode === self::MODE_ADMIN ? $a->user?->profile : null;
         // Account assessments: the doctor's profile; quick assessments: caregiver details given in step 1.
@@ -144,10 +185,11 @@ final class AssessmentExporter
             default => [$a->patient_code],
         };
 
-        $items = array_map(fn ($k) => isset($a->answers[$k]) ? (int) $a->answers[$k] : null, [...self::ITEM_KEYS, ...self::IV_KEYS]);
-        $transfer = is_array($a->transfer)
+        $keys = [...($iii ? self::ITEM_KEYS : []), ...($iv ? self::IV_KEYS : [])];
+        $items = array_map(fn ($k) => isset($a->answers[$k]) ? (int) $a->answers[$k] : null, $keys);
+        $transfer = ! $iv ? [] : (is_array($a->transfer)
             ? [$a->transfer['type'], implode('', array_map(fn ($m) => $m ? '1' : '0', $a->transfer['marks']))]
-            : [null, null];
+            : [null, null]);
 
         return array_merge($prefix, [
             $a->assessed_on->toDateString(),
@@ -166,7 +208,7 @@ final class AssessmentExporter
             $r->mobility,
             $r->total,
             $r->sciarmi_total === null ? null : (float) $r->sciarmi_total,
-            $r->grade,
+        ], $iii ? [$r->grade] : [], [
             $a->calc_version,
         ]);
     }

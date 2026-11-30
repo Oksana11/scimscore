@@ -214,7 +214,7 @@ class QuickAssessmentController extends Controller
         $this->authorizeSession($request, $assessment);
         $this->audit->log('export.xlsx', $assessment, anonymous: true);
 
-        return $this->exporter->xlsx([$assessment->load('result')], 'scim-quick-'.$assessment->assessed_on->format('Ymd').'.xlsx', mode: AssessmentExporter::MODE_QUICK);
+        return $this->exporter->xlsx([$assessment->load('result')], 'scim-quick-'.$assessment->assessed_on->format('Ymd').'.xlsx', mode: AssessmentExporter::MODE_QUICK, versions: [$assessment->scim_version]);
     }
 
     public function changeEmail(Request $request, Assessment $assessment): RedirectResponse
