@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Assessments;
 
+use App\Enums\ScimVersion;
 use App\Mail\AssessmentResultMail;
 use App\Models\Assessment;
 use App\Models\AssessmentDraft;
@@ -230,6 +231,19 @@ class ScimIvTest extends TestCase
         $this->assertSame('wc', $row['Q10 patient type']);
         $this->assertSame('110011100', $row['Q10 activities 1–9 (1 = independent)']);
         $this->assertSame(60, $row['SCIM total']);
+
+        // A file holds only the columns of the versions in it.
+        $iv = $exporter->header('quick', [ScimVersion::IV]);
+        $this->assertContains('Q14', $iv);
+        $this->assertNotContains('V1', $iv);
+        $this->assertNotContains('Grade', $iv);
+        $this->assertCount(count($iv), $exporter->values($a, 'quick', [ScimVersion::IV]));
+
+        $iii = $exporter->header('quick', [ScimVersion::III]);
+        $this->assertContains('V19', $iii);
+        $this->assertContains('Grade', $iii);
+        $this->assertNotContains('Q1', $iii);
+        $this->assertNotContains('Q10 patient type', $iii);
     }
 
     public function test_result_email_has_all_answers_and_the_pdf(): void

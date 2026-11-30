@@ -92,10 +92,11 @@ class DataController extends AdminController
             ->orderBy('id')
             ->lazy(500);
         $name = 'scim-assessments-all-'.now()->format('Ymd-His').'.'.$format;
+        $versions = $this->query($f)->reorder()->distinct()->pluck('scim_version')->all();
 
         return $format === 'csv'
-            ? $exporter->csv($rows, $name, AssessmentExporter::MODE_ADMIN)
-            : $exporter->xlsx($rows, $name, AssessmentExporter::MODE_ADMIN);
+            ? $exporter->csv($rows, $name, AssessmentExporter::MODE_ADMIN, $versions)
+            : $exporter->xlsx($rows, $name, AssessmentExporter::MODE_ADMIN, $versions);
     }
 
     /**

@@ -73,12 +73,13 @@ class AssessmentController extends Controller
 
         $this->audit->log('export.xlsx', context: ['rows' => $count, 'filters' => array_keys(array_filter($filters, fn ($v) => $v !== null && $v !== ''))]);
 
+        $versions = $this->filtered($request, $filters)->reorder()->distinct()->pluck('scim_version');
         $rows = $this->filtered($request, $filters)
             ->with(['result', 'patient:id,system_id,research_id,birth_year'])
             ->orderBy('assessed_on')->orderBy('id')
             ->lazy(500);
 
-        return $this->exporter->xlsx($rows, 'scim-assessments-'.now()->format('Ymd-His').'.xlsx');
+        return $this->exporter->xlsx($rows, 'scim-assessments-'.now()->format('Ymd-His').'.xlsx', versions: $versions->all());
     }
 
     public function exportPdf(Request $request): Response|RedirectResponse
@@ -114,7 +115,7 @@ class AssessmentController extends Controller
         Gate::authorize('view', $assessment);
         $this->audit->log('export.xlsx', $assessment);
 
-        return $this->exporter->xlsx([$assessment->load(['result', 'patient'])], $this->filename($assessment, 'xlsx'));
+        return $this->exporter->xlsx([$assessment->load(['result', 'patient'])], $this->filename($assessment, 'xlsx'), versions: [$assessment->scim_version]);
     }
 
     public function show(Assessment $assessment): View
