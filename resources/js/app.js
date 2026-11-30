@@ -22,3 +22,8 @@ const pageEditor = document.querySelector('textarea[data-editor]');
 if (pageEditor) {
     import('./page-editor').then(({ initPageEditor }) => initPageEditor(pageEditor));
 }
+
+// Contact form captcha (self-hosted proof of work): loaded only where the widget is.
+if (document.querySelector('altcha-widget')) {
+    import('./captcha');
+}

@@ -28,6 +28,11 @@
                 <textarea id="message" name="message" rows="7" class="input" minlength="10" maxlength="5000" required>{{ old('message') }}</textarea>
                 @error('message') <p class="field-error">{{ $message }}</p> @enderror
             </div>
+            <div>
+                <altcha-widget challenge="{{ route('support.challenge') }}" name="altcha" auto="onfocus"
+                               configuration='{"hideFooter":true}'></altcha-widget>
+                @error('altcha') <p class="field-error">{{ $message }}</p> @enderror
+            </div>
             <button type="submit" class="btn-primary">Send message</button>
         </form>
     </div>

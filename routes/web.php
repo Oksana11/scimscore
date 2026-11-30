@@ -29,6 +29,7 @@ Route::view('/', 'home')->name('home');
 Route::get('/terms', [PageController::class, 'terms'])->name('terms');
 Route::get('/media/{file}', [MediaController::class, 'show'])->where('file', '[a-f0-9]{32}\\.(jpg|png)')->name('media');
 Route::get('/support', [SupportController::class, 'create'])->name('support');
+Route::get('/support/challenge', [SupportController::class, 'challenge'])->middleware('throttle:30,1')->name('support.challenge');
 Route::post('/support', [SupportController::class, 'store'])->middleware('throttle:support')->name('support.store');
 
 // Institution autocomplete (profile and Quick Assessment step 1): our DB + ROR, rate-limited.

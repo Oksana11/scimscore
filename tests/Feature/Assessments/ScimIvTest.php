@@ -78,7 +78,7 @@ class ScimIvTest extends TestCase
 
         // encrypted at rest
         $raw = DB::table('assessments')->where('id', $a->id)->first();
-        $this->assertStringNotContainsString('wc', $raw->transfer);
+        $this->assertStringNotContainsString('"wc"', $raw->transfer); // base64 has no quotes
         $this->assertNotSame('AB', $raw->examiner);
 
         $this->get("/assessments/{$a->public_id}")->assertOk()
@@ -128,7 +128,7 @@ class ScimIvTest extends TestCase
         $draft = AssessmentDraft::query()->sole();
         $this->assertSame(['q1' => 2], $draft->payload['answers']);
         $this->assertSame('walk', $draft->payload['transfer']['type']);
-        $this->assertStringNotContainsString('walk', DB::table('assessment_drafts')->value('payload'));
+        $this->assertStringNotContainsString('"walk"', DB::table('assessment_drafts')->value('payload'));
         $this->assertSame(0, Assessment::query()->count());
 
         // Default version comes from the draft; its values are filled in.
