@@ -10,21 +10,27 @@
 <div class="footer">SCIMSCORE · generated {{ now()->format('d M Y H:i') }} UTC · algorithm {{ $assessment->calc_version }}</div>
 
 <h1>SCIM {{ $assessment->scim_version->value }} assessment</h1>
-<p class="muted">
+<p class="muted" style="margin: 0 0 2px;">
     @if ($assessment->patient)
-        Patient {{ $assessment->patient->system_id }} · Research ID {{ $assessment->patient->research_id }} ·
         {{ $assessment->is_first ? 'First assessment' : 'Follow-up assessment' }}
     @else
-        Quick assessment · patient code {{ $assessment->patient_code ?? '—' }}
+        Quick assessment
+    @endif
+</p>
+<p class="ident">
+    @if ($assessment->patient)
+        Patient {{ $assessment->patient->system_id }} · Research ID {{ $assessment->patient->research_id }}
+    @else
+        Patient code: {{ $assessment->patient_code ?? '—' }}
     @endif
 </p>
 
 <table>
     <tr><th>Assessment date</th><td>{{ $assessment->assessed_on->format('d M Y') }}</td>
-    @if ($assessment->examiner)<tr><th>Examiner</th><td>{{ $assessment->examiner }}</td></tr>@endif
         <th>Gender / age</th><td>{{ $assessment->gender->label() }}, {{ $assessment->age }} y</td></tr>
     <tr><th>Neurological level</th><td>{{ $assessment->nli?->value ?? '—' }}</td>
         <th>AIS / AMS</th><td>{{ $assessment->ais?->value ?? '—' }} / {{ $assessment->ams ?? '—' }}</td></tr>
+    @if ($assessment->examiner)<tr><th>Examiner</th><td colspan="3">{{ $assessment->examiner }}</td></tr>@endif
     @if ($assessment->etiology)<tr><th>Etiology</th><td colspan="3">{{ $assessment->etiology->label() }}</td></tr>@endif
 </table>
 
