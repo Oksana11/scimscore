@@ -21,15 +21,22 @@
                     @php $grouped = ! str_starts_with($groupKey, '_'); @endphp
                     <div @class(['rounded-2xl border border-line bg-slate-50/70 p-4 sm:p-5' => $grouped])>
                         @if ($grouped)
-                            <p class="mb-3 font-semibold text-brand">{{ rtrim($items->first()['number'], 'AB') }}: {{ $groupKey }}</p>
+                            <p class="font-semibold text-brand">{{ rtrim($items->first()['number'], 'AB') }}: {{ $groupKey }}</p>
+                            @if (! empty($items->first()['group_description']))
+                                <p class="mt-0.5 text-sm text-slate-500 italic">{{ $items->first()['group_description'] }}</p>
+                            @endif
+                            <div class="mb-3"></div>
                         @endif
                         <div class="space-y-5">
                             @foreach ($items as $item)
                                 @php $field = 'answers.'.$item['key']; @endphp
                                 <fieldset @error($field) aria-invalid="true" @enderror>
                                     <legend class="mb-2 text-[15px] font-semibold text-ink">
-                                        {{ $grouped ? substr($item['number'], -1).': '.lcfirst($item['title']) : $item['number'].': '.$item['title'] }}: <span class="req">*</span>
+                                        {{ $grouped ? substr($item['number'], -1).'. '.$item['title'] : $item['number'].': '.$item['title'] }} <span class="req">*</span>
                                     </legend>
+                                    @if (! empty($item['description']))
+                                        <p class="-mt-1 mb-2 text-sm text-slate-500 italic">{{ $item['description'] }}</p>
+                                    @endif
                                     <div class="space-y-1">
                                         @foreach ($item['options'] as $opt)
                                             <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-transparent px-3 py-2 text-[15px] text-slate-700 hover:bg-slate-50 has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50">

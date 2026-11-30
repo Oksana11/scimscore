@@ -105,9 +105,9 @@ class QuickAssessmentController extends Controller
             return redirect()->route('quick.create');
         }
 
-        $version = ScimVersion::tryFrom((string) $request->query('version', 'IV')) ?? ScimVersion::IV;
+        $version = ScimVersion::tryFrom((string) $request->query('version', 'III')) ?? ScimVersion::III;
         if (! ScimDefinition::isAvailable($version)) {
-            $version = ScimVersion::IV;
+            $version = ScimVersion::III;
         }
 
         return view('quick.create', [
