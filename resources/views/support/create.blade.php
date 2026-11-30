@@ -29,7 +29,7 @@
                 @error('message') <p class="field-error">{{ $message }}</p> @enderror
             </div>
             <div>
-                <altcha-widget challenge="{{ route('support.challenge') }}" name="altcha" auto="onfocus"
+                <altcha-widget challenge="{{ route('support.challenge') }}" name="altcha" auto="onload"
                                configuration='{"hideFooter":true}'></altcha-widget>
                 @error('altcha') <p class="field-error">{{ $message }}</p> @enderror
             </div>
