@@ -23,7 +23,7 @@
     </tr>
     @foreach ($assessments as $a)
         <tr>
-            <td>{{ $a->assessed_on->format('Y-m-d') }}</td>
+            <td>{{ $a->assessed_on->format('d.m.Y') }}</td>
             <td>{{ $a->patient?->system_id }}</td>
             <td>{{ $a->patient?->research_id }}</td>
             <td>{{ $a->scim_version->value }}</td>

@@ -6,7 +6,7 @@
     <div class="mt-3 flex flex-wrap items-start justify-between gap-4">
         <div>
             <h1 class="text-2xl font-semibold">{{ $message->subject }}</h1>
-            <p class="mt-1 text-sm text-slate-500">{{ $message->email }} · {{ $message->created_at->format('Y-m-d H:i') }} @if ($message->user_id) · registered user @endif</p>
+            <p class="mt-1 text-sm text-slate-500">{{ $message->email }} · {{ $message->created_at->format('d.m.Y H:i') }} @if ($message->user_id) · registered user @endif</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
             <a href="#reply" class="btn-primary">Reply</a>
@@ -36,7 +36,7 @@
 
         @foreach ($message->replies as $r)
             <article class="card border-l-4 border-l-brand">
-                <p class="text-xs font-semibold uppercase text-slate-500">Reply · {{ $r->admin?->name ?? 'Administrator' }} · {{ $r->created_at->format('Y-m-d H:i') }}</p>
+                <p class="text-xs font-semibold uppercase text-slate-500">Reply · {{ $r->admin?->name ?? 'Administrator' }} · {{ $r->created_at->format('d.m.Y H:i') }}</p>
                 <p class="mt-2 text-sm whitespace-pre-line">{{ $r->body }}</p>
             </article>
         @endforeach

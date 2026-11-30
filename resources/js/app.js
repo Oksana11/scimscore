@@ -2,9 +2,11 @@ import { initInstitutionPicker } from './institution-picker';
 import { initResendTimer } from './resend-timer';
 import { initScimForm } from './scim-form';
 import { initFormValidation } from './form-validation';
+import { initDateInput } from './date-input';
 import { initPrint } from './print';
 import { initTotpQr } from './totp-qr';
 
+document.querySelectorAll('input[type="date"]').forEach(initDateInput);
 document.querySelectorAll('[data-institution-picker]').forEach(initInstitutionPicker);
 document.querySelectorAll('[data-resend]').forEach(initResendTimer);
 document.querySelectorAll('[data-scim-form]').forEach(initScimForm);

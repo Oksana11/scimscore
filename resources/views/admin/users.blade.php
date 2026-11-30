@@ -28,11 +28,11 @@
                         <td class="px-4 py-3">{{ $u->profile?->country?->name ?? '—' }}</td>
                         <td class="px-4 py-3 text-right tabular-nums">{{ $u->patients_count }}</td>
                         <td class="px-4 py-3 text-right tabular-nums">{{ $u->assessments_count }}</td>
-                        <td class="px-4 py-3">{{ $u->created_at->format('Y-m-d') }}</td>
-                        <td class="px-4 py-3">{{ $u->last_login_at?->format('Y-m-d H:i') ?? '—' }}</td>
+                        <td class="px-4 py-3">{{ $u->created_at->format('d.m.Y') }}</td>
+                        <td class="px-4 py-3">{{ $u->last_login_at?->format('d.m.Y H:i') ?? '—' }}</td>
                         <td class="px-4 py-3">
                             @if ($u->anonymized_at)
-                                <span class="text-slate-400">Deleted {{ $u->anonymized_at->format('Y-m-d') }}</span>
+                                <span class="text-slate-400">Deleted {{ $u->anonymized_at->format('d.m.Y') }}</span>
                             @else
                                 <div class="flex items-center gap-3 whitespace-nowrap">
                                     <form method="POST" action="{{ route('admin.users.toggle', $u) }}" class="flex items-center gap-2">

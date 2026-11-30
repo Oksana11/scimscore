@@ -28,7 +28,7 @@
                         <td class="px-4 py-3">{{ $p->birth_year }}</td>
                         <td class="px-4 py-3">{{ $p->first_nli?->value ?? '—' }} / {{ $p->first_ais?->value ?? '—' }} / {{ $p->first_ams ?? '—' }}</td>
                         <td class="px-4 py-3 text-right tabular-nums">{{ $p->assessments_count }}</td>
-                        <td class="px-4 py-3">{{ $p->created_at->format('Y-m-d') }}</td>
+                        <td class="px-4 py-3">{{ $p->created_at->format('d.m.Y') }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="7" class="px-4 py-8 text-center text-slate-500">No patients.</td></tr>

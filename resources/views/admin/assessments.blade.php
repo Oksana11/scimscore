@@ -50,7 +50,7 @@
             <tbody class="divide-y divide-slate-100">
                 @forelse ($assessments as $a)
                     <tr>
-                        <td class="px-4 py-3">{{ $a->assessed_on->format('Y-m-d') }}</td>
+                        <td class="px-4 py-3">{{ $a->assessed_on->format('d.m.Y') }}</td>
                         <td class="px-4 py-3">{{ $a->source->value }}</td>
                         <td class="px-4 py-3">{{ $a->patient?->system_id ?? '—' }}</td>
                         <td class="px-4 py-3">{{ $a->patient?->institution?->name ?? '—' }}</td>
