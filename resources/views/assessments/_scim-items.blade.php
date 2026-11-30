@@ -46,7 +46,7 @@
                                     <div class="space-y-1">
                                         @foreach ($item['options'] as $opt)
                                             <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-transparent px-3 py-2 text-[15px] text-slate-700 hover:bg-slate-50 has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50">
-                                                <input type="radio" class="mt-1 size-4 accent-brand" name="answers[{{ $item['key'] }}]" value="{{ $opt['score'] }}"
+                                                <input type="radio" class="mt-1 size-4 shrink-0 accent-brand" name="answers[{{ $item['key'] }}]" value="{{ $opt['score'] }}"
                                                        @checked($value !== null && (string) $value === (string) $opt['score']) required>
                                                 <span><span class="mr-1 font-mono font-semibold text-ink">{{ $opt['score'] }}:</span>{{ $opt['label'] }}</span>
                                             </label>
