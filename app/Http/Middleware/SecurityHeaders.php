@@ -67,6 +67,7 @@ class SecurityHeaders
             "img-src 'self' data:",
             "font-src 'self'",
             "connect-src 'self'",
+            "worker-src 'self' blob:", // captcha proof-of-work worker (inline, see resources/js/captcha.js)
             "object-src 'none'",
             "base-uri 'self'",
             "form-action 'self'",
