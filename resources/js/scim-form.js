@@ -103,8 +103,8 @@ export function initScimForm(root) {
         update();
     });
 
-    // "Current" column header follows the assessment date.
-    const date = form.querySelector('#assessed_on');
+    // "Current" column header follows the assessment date (ISO value of the native date input).
+    const date = form.querySelector('input[name="assessed_on"]');
     date?.addEventListener('change', () => {
         const d = date.value ? new Date(`${date.value}T00:00:00`) : null;
         const text = d && !Number.isNaN(d.getTime())

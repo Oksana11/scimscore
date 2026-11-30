@@ -4,7 +4,8 @@
 //  - such values block submit, so the user sees the message instead of a round trip.
 // Messages are built with textContent (no innerHTML).
 
-const FIELDS = 'input[name], select[name], textarea[name]';
+// Date fields: the DD.MM.YYYY text input is checked, its hidden native date input is not (see date-input.js).
+const FIELDS = 'input[name]:not([data-date-native]), input[data-date-display], select[name], textarea[name]';
 
 const wrapperOf = (field) => field.closest('[data-field]') ?? field.closest('div');
 
@@ -44,7 +45,7 @@ function setLiveError(field, message) {
         el.className = 'field-error';
         el.dataset.liveError = '';
         el.setAttribute('role', 'alert');
-        field.insertAdjacentElement('afterend', el);
+        (field.closest('[data-date-wrap]') ?? field).insertAdjacentElement('afterend', el);
     }
     el.textContent = message;
     field.setAttribute('aria-invalid', 'true');

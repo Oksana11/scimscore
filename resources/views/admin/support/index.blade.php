@@ -20,7 +20,7 @@
             <tbody>
                 @forelse ($messages as $m)
                     <tr class="border-b border-slate-100 {{ $m->status === 'new' ? 'font-semibold' : '' }}">
-                        <td class="px-4 py-3 whitespace-nowrap">{{ $m->created_at->format('Y-m-d H:i') }}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">{{ $m->created_at->format('d.m.Y H:i') }}</td>
                         <td class="px-4 py-3">{{ $m->email }} @if ($m->user_id) <span class="text-xs font-normal text-slate-400">(user)</span> @endif</td>
                         <td class="px-4 py-3"><a href="{{ route('admin.support.show', $m) }}" class="text-brand hover:underline">{{ \Illuminate\Support\Str::limit($m->subject, 80) }}</a></td>
                         <td class="px-4 py-3">{{ $m->replies_count }}</td>
