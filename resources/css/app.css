@@ -21,7 +21,7 @@
     --color-brand-soft: #eef3fd;
 
     /* Readability (users with low vision): larger type scale than Tailwind's default, in rem,
-       so the text-size switcher (html font-size) scales everything together. */
+       so the accessibility panel (html font-size) scales everything together. */
     --text-xs: 0.875rem;
     --text-xs--line-height: 1.45;
     --text-sm: 1rem;
@@ -44,9 +44,81 @@
     --color-slate-500: #475569;
 }
 
-/* Text size switcher (partials/text-size.blade.php). */
-html[data-text-size='lg'] { font-size: 112.5%; }
-html[data-text-size='xl'] { font-size: 125%; }
+/* Accessibility panel (partials/a11y.blade.php, resources/js/a11y.js). */
+html[data-text-size='1'] { font-size: 112.5%; }
+html[data-text-size='2'] { font-size: 125%; }
+html[data-text-size='3'] { font-size: 137.5%; }
+html[data-text-size='4'] { font-size: 150%; }
+html[data-links='underline'] a:not([class*='btn']) { text-decoration: underline; text-underline-offset: 2px; }
+.a11y-swatch[aria-pressed='true'] { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+
+/* Backgrounds: the palette is CSS variables (Tailwind v4), so themes swap the variables. */
+html[data-theme='white'] {
+    --color-page: #ffffff;
+    --color-line: #000000;
+    --color-ink: #000000;
+    --color-brand: #0033cc;
+    --color-brand-dark: #001f80;
+    --color-brand-soft: #e6ecff;
+    --color-slate-300: #000000;
+    --color-slate-400: #333333;
+    --color-slate-500: #1a1a1a;
+    --color-slate-600: #000000;
+    --color-slate-700: #000000;
+    --color-slate-800: #000000;
+}
+html[data-theme='cream'] {
+    --color-page: #f3ecd6;
+    --color-white: #fffaeb;
+    --color-line: #e2d6b3;
+    --color-ink: #1f1a0e;
+    --color-slate-50: #f7efd9;
+    --color-slate-100: #efe5c8;
+    --color-slate-500: #4a4030;
+    --color-slate-600: #3b3326;
+    --color-slate-700: #2e281d;
+}
+html[data-theme='dark'] {
+    color-scheme: dark;
+    --color-page: #000000;
+    --color-white: #111111;
+    --color-black: #ffffff;
+    --color-line: #4d4d4d;
+    --color-ink: #ffffff;
+    --color-brand: #ffd60a;
+    --color-brand-dark: #ffe45c;
+    --color-brand-soft: #2b2400;
+    --color-slate-50: #1a1a1a;
+    --color-slate-100: #262626;
+    --color-slate-200: #3d3d3d;
+    --color-slate-300: #8a8a8a;
+    --color-slate-400: #cfcfcf;
+    --color-slate-500: #e0e0e0;
+    --color-slate-600: #ebebeb;
+    --color-slate-700: #f2f2f2;
+    --color-slate-800: #f7f7f7;
+    --color-slate-900: #ffffff;
+    --color-blue-50: #2b2400;
+    --color-blue-200: #ffd60a;
+    --color-violet-100: #2e1f4d;
+    --color-violet-700: #d6c4ff;
+    --color-green-50: #00240f;
+    --color-green-200: #2f8f55;
+    --color-green-600: #5ee38f;
+    --color-green-700: #7ee2a8;
+    --color-green-800: #a7f3c4;
+    --color-red-50: #2b0505;
+    --color-red-200: #a33;
+    --color-red-500: #ff7070;
+    --color-red-600: #ff7070;
+    --color-red-800: #ffb3b3;
+    --color-amber-50: #2b1d00;
+    --color-amber-200: #a87a00;
+    --color-amber-300: #ffd60a;
+    --color-amber-400: #ffd60a;
+    --color-amber-800: #ffd98a;
+    --color-amber-900: #ffe4a8;
+}
 
 /* Shared UI classes (Tailwind v4 @utility so they can be combined with @apply). */
 @utility card { @apply rounded-2xl border border-line bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]; }

@@ -60,7 +60,6 @@
                 </div>
                 <div class="flex items-center gap-3 text-sm">
                     <span class="hidden text-slate-400 xl:inline">{{ now()->format('l, j F Y') }}</span>
-                    @include('partials.text-size')
                     <span class="hidden items-center gap-1.5 rounded-full border border-green-200 sm:inline-flex bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
                         <span class="size-1.5 rounded-full bg-green-600"></span> Only you can see your data
                     </span>
@@ -79,5 +78,6 @@
 
         <div class="print:hidden">@include('partials.footer')</div>
     </div>
+    @include('partials.a11y')
 </body>
 </html>

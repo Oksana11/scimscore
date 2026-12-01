@@ -9,7 +9,6 @@
         <div class="flex items-center justify-between gap-4 px-6 py-3 sm:px-9">
             <x-logo />
             <div class="flex items-center gap-5">
-            @include('partials.text-size')
             @foreach (\App\Models\Page::menu('header') as $item)
                 <a href="{{ $item['url'] }}" class="hidden text-sm font-semibold text-slate-700 hover:text-ink sm:inline">{{ $item['title'] }}</a>
             @endforeach
@@ -30,5 +29,6 @@
     </main>
 
     <div class="print:hidden">@include('partials.footer')</div>
+    @include('partials.a11y')
 </body>
 </html>
