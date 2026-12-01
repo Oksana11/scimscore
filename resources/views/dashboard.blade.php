@@ -10,15 +10,15 @@
         <a href="{{ route('patients.create') }}" class="card flex items-start gap-4 hover:border-slate-300">
             <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand"><x-icon name="user-plus" /></span>
             <span>
-                <span class="block text-[17px] font-bold">New Patient — First Assessment</span>
-                <span class="mt-1 block text-[15px] text-slate-500">Create an anonymous patient record and complete their first SCIM.</span>
+                <span class="block text-lg font-bold">New Patient — First Assessment</span>
+                <span class="mt-1 block text-base text-slate-500">Create an anonymous patient record and complete their first SCIM.</span>
             </span>
         </a>
         <a href="{{ route('patients.index') }}" class="flex items-start gap-4 rounded-2xl bg-brand p-6 text-white shadow-[0_14px_30px_-16px_rgba(37,99,235,0.8)] hover:bg-brand-dark">
             <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15"><x-icon name="search" /></span>
             <span>
-                <span class="block text-[17px] font-bold">Follow-up — Existing Patient</span>
-                <span class="mt-1 block text-[15px] text-blue-100">Search your patients first, then add an assessment to their history.</span>
+                <span class="block text-lg font-bold">Follow-up — Existing Patient</span>
+                <span class="mt-1 block text-base text-blue-100">Search your patients first, then add an assessment to their history.</span>
             </span>
         </a>
     </div>
@@ -35,7 +35,7 @@
             <a href="{{ route('patients.index') }}" class="btn-link">View all →</a>
         </div>
         <div class="overflow-x-auto">
-            <table class="w-full text-[15px]">
+            <table class="w-full text-base">
                 <thead class="border-y border-line"><tr>
                     <th class="th">Patient</th><th class="th">System ID</th><th class="th">Level · AIS</th><th class="th">Last assessment</th><th class="th">Version</th><th class="th">Total</th>
                 </tr></thead>

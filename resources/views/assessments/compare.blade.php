@@ -27,7 +27,7 @@
         <p class="page-sub">{{ $patient->system_id }} · Research ID <strong>{{ $patient->research_id }}</strong> · {{ $patient->alias }}</p>
 
         <div class="card overflow-x-auto p-0">
-            <table class="w-full text-[15px]">
+            <table class="w-full text-base">
                 <thead class="border-b border-line">
                     <tr>
                         <th class="th"></th>
@@ -71,7 +71,7 @@
 
         @if ($sameVersion)
             <div class="card overflow-x-auto p-0">
-                <table class="w-full text-[15px]">
+                <table class="w-full text-base">
                     <thead class="border-b border-line">
                         <tr>
                             <th class="th">Item</th>

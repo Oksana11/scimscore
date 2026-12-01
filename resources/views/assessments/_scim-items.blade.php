@@ -37,7 +37,7 @@
                             @foreach ($items as $item)
                                 @php $field = 'answers.'.$item['key']; $value = old($field, $pre['answers'][$item['key']] ?? null); @endphp
                                 <fieldset data-scim-item @error($field) aria-invalid="true" @enderror class="scroll-mt-28 rounded-xl aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-300 aria-[invalid=true]:ring-offset-4">
-                                    <legend class="mb-2 text-[15px] font-semibold text-ink">
+                                    <legend class="mb-2 text-base font-semibold text-ink">
                                         {{ $grouped ? substr($item['number'], -1).'. '.$item['title'] : $item['number'].': '.$item['title'] }} <span class="req">*</span>
                                     </legend>
                                     @if (! empty($item['description']))
@@ -45,7 +45,7 @@
                                     @endif
                                     <div class="space-y-1">
                                         @foreach ($item['options'] as $opt)
-                                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-transparent px-3 py-2 text-[15px] text-slate-700 hover:bg-slate-50 has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50">
+                                            <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-transparent px-3 py-2 text-base text-slate-700 hover:bg-slate-50 has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50">
                                                 <input type="radio" class="mt-1 size-4 shrink-0 accent-brand" name="answers[{{ $item['key'] }}]" value="{{ $opt['score'] }}"
                                                        @checked($value !== null && (string) $value === (string) $opt['score']) required>
                                                 <span><span class="mr-1 font-mono font-semibold text-ink">{{ $opt['score'] }}:</span>{{ $opt['label'] }}</span>

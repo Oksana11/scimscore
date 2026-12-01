@@ -23,7 +23,7 @@
             @foreach ($nav as [$route, $label, $icon, $active])
                 @php $on = request()->routeIs(...$active); @endphp
                 <a href="{{ route($route) }}" @if ($on) aria-current="page" @endif
-                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-semibold {{ $on ? 'bg-brand-soft text-brand-dark' : 'text-slate-600 hover:bg-slate-50 hover:text-ink' }}">
+                   class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-base font-semibold {{ $on ? 'bg-brand-soft text-brand-dark' : 'text-slate-600 hover:bg-slate-50 hover:text-ink' }}">
                     <x-icon :name="$icon" class="size-[19px]" /> {{ $label }}
                 </a>
             @endforeach
@@ -56,18 +56,19 @@
                             </form>
                         </nav>
                     </details>
-                    <p class="text-[15px] text-slate-600">@yield('breadcrumb')</p>
+                    <p class="text-base text-slate-600">@yield('breadcrumb')</p>
                 </div>
                 <div class="flex items-center gap-3 text-sm">
-                    <span class="hidden text-slate-400 md:inline">{{ now()->format('l, j F Y') }}</span>
-                    <span class="inline-flex items-center gap-1.5 rounded-full border border-green-200 bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
+                    <span class="hidden text-slate-400 xl:inline">{{ now()->format('l, j F Y') }}</span>
+                    @include('partials.text-size')
+                    <span class="hidden items-center gap-1.5 rounded-full border border-green-200 sm:inline-flex bg-green-50 px-3 py-1 text-xs font-semibold text-green-700">
                         <span class="size-1.5 rounded-full bg-green-600"></span> Only you can see your data
                     </span>
                 </div>
             </div>
         </header>
 
-        <main class="flex-1 px-5 py-8 [--sticky-top:57px] sm:px-9">
+        <main class="flex-1 px-5 py-8 [--sticky-top:calc(3.5rem+1px)] sm:px-9">
             <div class="mx-auto max-w-6xl">
                 @if (session('status'))
                     <div class="alert-success mb-6" role="status">{{ session('status') }}</div>

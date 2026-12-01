@@ -28,7 +28,7 @@
         <div class="space-y-4">
             @foreach ($sections as [$label, $score, $max])
                 <div>
-                    <div class="flex justify-between text-[15px]"><span class="font-semibold">{{ $label }}</span><span><strong class="tabular-nums">{{ $score }}</strong><span class="text-slate-400"> / {{ $max }}</span></span></div>
+                    <div class="flex justify-between text-base"><span class="font-semibold">{{ $label }}</span><span><strong class="tabular-nums">{{ $score }}</strong><span class="text-slate-400"> / {{ $max }}</span></span></div>
                     <meter class="mt-1.5 h-2 w-full" min="0" max="{{ $max }}" value="{{ $score }}"></meter>
                 </div>
             @endforeach

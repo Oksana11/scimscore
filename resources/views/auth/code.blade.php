@@ -7,7 +7,7 @@
         <a href="{{ route('login') }}" class="back-link"><x-icon name="chevron-left" class="size-4" /> Back</a>
         <div class="card mt-3 p-9">
             <h1 class="text-2xl font-bold">Enter your code</h1>
-            <p class="mt-2 text-[15px] text-slate-500">
+            <p class="mt-2 text-base text-slate-500">
                 If <strong class="text-ink">{{ $email }}</strong> can receive email, a 6-digit code has been sent to it.
                 It is valid for {{ config('scim.otp.ttl_minutes') }} minutes and can be used once.
             </p>
@@ -22,7 +22,7 @@
                            @error('code') aria-invalid="true" aria-describedby="code-error" @enderror>
                     @error('code') <p id="code-error" class="field-error">{{ $message }}</p> @enderror
                 </div>
-                <button type="submit" class="btn-primary w-full py-3 text-[15px]">Verify &amp; continue →</button>
+                <button type="submit" class="btn-primary w-full py-3 text-base">Verify &amp; continue →</button>
             </form>
 
             <div class="mt-6 flex items-center justify-between text-sm">
