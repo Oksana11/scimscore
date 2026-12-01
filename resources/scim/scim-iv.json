@@ -1,0 +1,534 @@
+{
+  "version": "IV",
+  "title": "Spinal Cord Independence Measure, version IV",
+  "source": "Texts: SCIM_Questionnaire.html mockup and SCIM IV specification (customer, 29-30 Nov 2026); to be checked against the official SCIM IV form",
+  "sections": [
+    {
+      "key": "self_care",
+      "title": "Self-Care",
+      "max": 20,
+      "items": [
+        {
+          "key": "q1",
+          "number": "1",
+          "title": "Feeding",
+          "options": [
+            {
+              "score": 0,
+              "label": "Parenteral, through gastrostomy, or fully assisted oral feeding"
+            },
+            {
+              "score": 1,
+              "label": "Eats/drinks with partial assistance"
+            },
+            {
+              "score": 2,
+              "label": "Eats/drinks with adaptive devices or assistance only to cut food and/or open containers"
+            },
+            {
+              "score": 3,
+              "label": "Eats/drinks without assistance and without adaptive devices"
+            }
+          ],
+          "description": "Cutting, opening containers, pouring, bringing food to mouth, holding cup with fluid"
+        },
+        {
+          "key": "q2A",
+          "number": "2A",
+          "title": "Upper body",
+          "group": "Bathing or showering",
+          "group_description": "Soaping, drying body and head, handling water supply. ADSS are adaptations not customarily used by healthy people.",
+          "options": [
+            {
+              "score": 0,
+              "label": "Washes with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Washes with partial assistance"
+            },
+            {
+              "score": 2,
+              "label": "Washes without assistance with ADSS (e.g., bars, any aids for sitting)"
+            },
+            {
+              "score": 3,
+              "label": "Washes without assistance and without ADSS"
+            }
+          ]
+        },
+        {
+          "key": "q2B",
+          "number": "2B",
+          "title": "Lower body",
+          "group": "Bathing or showering",
+          "group_description": "Soaping, drying body and head, handling water supply. ADSS are adaptations not customarily used by healthy people.",
+          "options": [
+            {
+              "score": 0,
+              "label": "Washes with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Washes with partial assistance"
+            },
+            {
+              "score": 2,
+              "label": "Washes without assistance with ADSS"
+            },
+            {
+              "score": 3,
+              "label": "Washes without assistance and without ADSS"
+            }
+          ]
+        },
+        {
+          "key": "q3A",
+          "number": "3A",
+          "title": "Upper body",
+          "group": "Dressing",
+          "group_description": "Clothes, shoes, orthoses: dressing, wearing, undressing",
+          "options": [
+            {
+              "score": 0,
+              "label": "Dresses with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Puts on clothing without buttons, zippers or laces (CWOBZL) with partial assistance"
+            },
+            {
+              "score": 2,
+              "label": "Puts on CWOBZL without assistance with ADSS"
+            },
+            {
+              "score": 3,
+              "label": "Puts on CWOBZL without assistance and without ADSS; uses assistance or ADSS only for clothing with BZL or orthosis"
+            },
+            {
+              "score": 4,
+              "label": "Puts on any clothing without assistance and without ADSS"
+            }
+          ]
+        },
+        {
+          "key": "q3B",
+          "number": "3B",
+          "title": "Lower body",
+          "group": "Dressing",
+          "group_description": "Clothes, shoes, orthoses: dressing, wearing, undressing",
+          "options": [
+            {
+              "score": 0,
+              "label": "Dresses with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Puts on CWOBZL with partial assistance"
+            },
+            {
+              "score": 2,
+              "label": "Puts on CWOBZL without assistance with ADSS"
+            },
+            {
+              "score": 3,
+              "label": "Puts on CWOBZL without assistance and without ADSS; uses assistance or ADSS only for clothing with BZL or orthosis"
+            },
+            {
+              "score": 4,
+              "label": "Puts on any clothing without assistance and without ADSS"
+            }
+          ]
+        },
+        {
+          "key": "q4",
+          "number": "4",
+          "title": "Grooming",
+          "options": [
+            {
+              "score": 0,
+              "label": "Grooms with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Grooms with partial assistance"
+            },
+            {
+              "score": 2,
+              "label": "Grooms without assistance with ADSS"
+            },
+            {
+              "score": 3,
+              "label": "Grooms without assistance and without ADSS"
+            }
+          ],
+          "description": "Washing hands and face, brushing teeth, using shaving and makeup tools, and performing grooming tasks relevant to the person (e.g., combing hair, shaving, applying makeup)"
+        }
+      ]
+    },
+    {
+      "key": "respiration_sphincter",
+      "title": "Respiration and Sphincter Management",
+      "max": 40,
+      "items": [
+        {
+          "key": "q5",
+          "number": "5",
+          "title": "Respiration",
+          "options": [
+            {
+              "score": 0,
+              "label": "Breathes with tracheal tube (TT) and permanent or intermittent assisted ventilation (IAV)"
+            },
+            {
+              "score": 2,
+              "label": "Breathes without assistance with TT; receives oxygen; much assistance in coughing or TT management"
+            },
+            {
+              "score": 4,
+              "label": "Breathes without assistance with TT; little assistance in coughing or TT management"
+            },
+            {
+              "score": 6,
+              "label": "Breathes without assistance and without TT; receives oxygen; much assistance in coughing, a mask (e.g., PEEP, CPAP) or IAV (BiPAP)"
+            },
+            {
+              "score": 8,
+              "label": "Breathes without assistance and without TT; little assistance or stimulation for coughing"
+            },
+            {
+              "score": 10,
+              "label": "Breathes without assistance and without any device"
+            }
+          ]
+        },
+        {
+          "key": "q6",
+          "number": "6",
+          "title": "Sphincter Management: Bladder",
+          "options": [
+            {
+              "score": 0,
+              "label": "Uses indwelling catheter or assisted ileal conduit management (ICM)"
+            },
+            {
+              "score": 3,
+              "label": "Insufficient bladder emptying (post-void residual, PVR > 100 cc); assisted intermittent catheterization or no regular catheterization"
+            },
+            {
+              "score": 6,
+              "label": "Sufficient bladder emptying (PVR < 100 cc) or intermittent self-catheterization; assistance for applying drainage instrument and/or insufficient (< 300 cc) bladder filling"
+            },
+            {
+              "score": 9,
+              "label": "Intermittent self-catheterization; uses external drainage instrument without assistance for applying and sufficient (> 300 cc) bladder filling, or unassisted successful ICM"
+            },
+            {
+              "score": 11,
+              "label": "Intermittent self-catheterization; continent between catheterizations; does not use external drainage instrument; sufficient bladder filling"
+            },
+            {
+              "score": 13,
+              "label": "Sufficient bladder emptying; uses only external urine drainage; without assistance for drainage; sufficient bladder filling"
+            },
+            {
+              "score": 15,
+              "label": "Sufficient bladder emptying and filling; continent; does not use external drainage instrument"
+            }
+          ],
+          "description": "External urine drainage = condom, urinal, or diapers"
+        },
+        {
+          "key": "q7",
+          "number": "7",
+          "title": "Sphincter Management: Bowel",
+          "options": [
+            {
+              "score": 0,
+              "label": "Bowel movements (BM) at undesirable timing or with low frequency (less than once in 3 days)"
+            },
+            {
+              "score": 5,
+              "label": "BM at desired timing, with assistance (e.g., applying suppository, anal irrigation, or stoma); mishaps twice a month or less"
+            },
+            {
+              "score": 8,
+              "label": "BM at desired timing, without assistance; mishaps once a month or less"
+            },
+            {
+              "score": 10,
+              "label": "BM at desired timing, without assistance; no mishaps"
+            }
+          ]
+        },
+        {
+          "key": "q8",
+          "number": "8",
+          "title": "Use of Toilet",
+          "options": [
+            {
+              "score": 0,
+              "label": "Uses toilet with full assistance, and/or manages stoma with assistance"
+            },
+            {
+              "score": 1,
+              "label": "Uses toilet with partial assistance; does not clean oneself"
+            },
+            {
+              "score": 2,
+              "label": "Uses toilet with partial assistance; cleans oneself with supervision"
+            },
+            {
+              "score": 3,
+              "label": "Uses toilet with supervision"
+            },
+            {
+              "score": 4,
+              "label": "Uses toilet with assistance in all tasks with ADSS, or does not use toilet and manages stoma without assistance"
+            },
+            {
+              "score": 5,
+              "label": "Uses toilet without assistance and without ADSS"
+            }
+          ],
+          "description": "Perineal hygiene, adjustment of clothing before/after, use of napkins or diapers and/or stoma management"
+        }
+      ]
+    },
+    {
+      "key": "mobility",
+      "title": "Mobility",
+      "max": 40,
+      "items": [
+        {
+          "key": "q9",
+          "number": "9",
+          "title": "Mobility in Bed and Action to Prevent Pressure Sores",
+          "options": [
+            {
+              "score": 0,
+              "label": "Assisted in all activities: turning upper body in bed, turning over lower body when lying down, rising to sitting up in bed, turning lower body when sitting up in bed, doing push-ups or effective lateral leaning in wheelchair, with or without ADSS, but not with electric aids"
+            },
+            {
+              "score": 2,
+              "label": "Performs one activity without assistance, with or without electric aids"
+            },
+            {
+              "score": 4,
+              "label": "Performs two or three activities without assistance, with or without electric aids"
+            },
+            {
+              "score": 6,
+              "label": "Performs all bed mobility and pressure-release activities without assistance, with or without electric aids"
+            }
+          ]
+        },
+        {
+          "key": "q10",
+          "number": "10",
+          "type": "transfer",
+          "title": "Transfers",
+          "description": "Choose one patient type. Mark activities performed without assistance or supervision, with or without ADSS. When evaluating transfer to/from a wheelchair, include approaching the target, locking the wheelchair, lifting footrests, removing and adjusting armrests, transferring, lifting feet, and bringing the wheelchair into/out of the car.",
+          "instruction": "Count the activities performed without assistance or supervision, with or without ADSS. Previous screening columns are for information only and not editable.",
+          "patient_types": [
+            {
+              "key": "wc",
+              "label": "Patient in WC: Transfer",
+              "activities": [
+                "From wheelchair to bed",
+                "From wheelchair to tub, toilet, or toilet wheelchair",
+                "From wheelchair to car",
+                "From wheelchair to floor",
+                "From bed to wheelchair",
+                "From bed to toilet wheelchair",
+                "From toilet wheelchair, tub, or toilet to bed",
+                "From car to wheelchair",
+                "From floor to wheelchair"
+              ]
+            },
+            {
+              "key": "walk",
+              "label": "Patient who walks: Transfer",
+              "activities": [
+                "Rising from toilet or bed",
+                "Sitting down",
+                "Entering bath or shower",
+                "Coming out of bath or shower",
+                "Entering car",
+                "Placing mobility aid into car (if used)",
+                "Taking mobility aid out of car (if used)",
+                "Lowering oneself to floor",
+                "Rising from floor"
+              ]
+            }
+          ],
+          "score_map": [
+            0,
+            1,
+            1,
+            2,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "score_note": "The system calculates the score for item 10 automatically, based on how many activities you marked. Activities marked → score: 0 → 0 · 1–2 → 1 · 3–4 → 2 · 5 → 3 · 6 → 4 · 7 → 5 · 8 → 6 · 9 → 7."
+        },
+        {
+          "key": "q11",
+          "number": "11",
+          "title": "Mobility Indoors (up to 10 meters)",
+          "options": [
+            {
+              "score": 0,
+              "label": "Moves only with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Moves in power wheelchair with partial assistance or supervision in operating manual wheelchair"
+            },
+            {
+              "score": 2,
+              "label": "Moves without assistance in manual wheelchair"
+            },
+            {
+              "score": 3,
+              "label": "Walks with supervision (with or without devices)"
+            },
+            {
+              "score": 4,
+              "label": "Walks with any walking frame (swing or reciprocal walking) or crutches (swing)"
+            },
+            {
+              "score": 5,
+              "label": "Walks with crutches or two canes (reciprocal walking)"
+            },
+            {
+              "score": 6,
+              "label": "Walks with one cane"
+            },
+            {
+              "score": 7,
+              "label": "Uses leg orthosis only"
+            },
+            {
+              "score": 8,
+              "label": "Walks without walking aids"
+            }
+          ]
+        },
+        {
+          "key": "q12",
+          "number": "12",
+          "title": "Mobility for Moderate Distances (10–100 meters)",
+          "options": [
+            {
+              "score": 0,
+              "label": "Moves only with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Moves in power wheelchair with partial assistance or supervision in operating manual wheelchair"
+            },
+            {
+              "score": 2,
+              "label": "Moves without assistance in manual wheelchair"
+            },
+            {
+              "score": 3,
+              "label": "Walks with supervision (with or without devices)"
+            },
+            {
+              "score": 4,
+              "label": "Walks with any walking frame (swing or reciprocal walking) or crutches (swing)"
+            },
+            {
+              "score": 5,
+              "label": "Walks with crutches or two canes (reciprocal walking)"
+            },
+            {
+              "score": 6,
+              "label": "Walks with one cane"
+            },
+            {
+              "score": 7,
+              "label": "Uses leg orthosis only"
+            },
+            {
+              "score": 8,
+              "label": "Walks without walking aids"
+            }
+          ]
+        },
+        {
+          "key": "q13",
+          "number": "13",
+          "title": "Mobility Outdoors (more than 100 meters)",
+          "options": [
+            {
+              "score": 0,
+              "label": "Moves only with full assistance"
+            },
+            {
+              "score": 1,
+              "label": "Moves in power wheelchair with partial assistance or supervision in operating manual wheelchair"
+            },
+            {
+              "score": 2,
+              "label": "Moves without assistance in manual wheelchair"
+            },
+            {
+              "score": 3,
+              "label": "Walks with supervision (with or without devices)"
+            },
+            {
+              "score": 4,
+              "label": "Walks with any walking frame (swing or reciprocal walking) or crutches (swing)"
+            },
+            {
+              "score": 5,
+              "label": "Walks with crutches or two canes (reciprocal walking)"
+            },
+            {
+              "score": 6,
+              "label": "Walks with one cane"
+            },
+            {
+              "score": 7,
+              "label": "Uses leg orthosis only"
+            },
+            {
+              "score": 8,
+              "label": "Walks without walking aids"
+            }
+          ]
+        },
+        {
+          "key": "q14",
+          "number": "14",
+          "title": "Stair Mobility (only in upright position)",
+          "options": [
+            {
+              "score": 0,
+              "label": "Does not ascend or descend stairs"
+            },
+            {
+              "score": 1,
+              "label": "Ascends and descends at least 3 stairs with caregiver support or supervision"
+            },
+            {
+              "score": 2,
+              "label": "Ascends and descends at least 3 stairs with support of handrail, and/or crutch or cane"
+            },
+            {
+              "score": 3,
+              "label": "Ascends and descends at least 3 stairs without support or supervision"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

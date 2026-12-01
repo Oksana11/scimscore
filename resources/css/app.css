@@ -1,0 +1,194 @@
+/* Fonts are self-hosted (bundled by Vite): no requests to third parties, CSP font-src 'self'. */
+@import '@fontsource/ibm-plex-sans/400.css';
+@import '@fontsource/ibm-plex-sans/500.css';
+@import '@fontsource/ibm-plex-sans/600.css';
+@import '@fontsource/ibm-plex-sans/700.css';
+@import '@fontsource/ibm-plex-mono/400.css';
+@import '@fontsource/ibm-plex-mono/600.css';
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    --color-page: #eef2f7;
+    --color-line: #e7ecf3;
+    --color-ink: #0f172a;
+    --color-brand: #2563eb;
+    --color-brand-dark: #1d4ed8;
+    --color-brand-soft: #eef3fd;
+
+    /* Readability (users with low vision): larger type scale than Tailwind's default, in rem,
+       so the accessibility panel (html font-size) scales everything together. */
+    --text-xs: 0.875rem;
+    --text-xs--line-height: 1.45;
+    --text-sm: 1rem;
+    --text-sm--line-height: 1.5;
+    --text-base: 1.0625rem;
+    --text-base--line-height: 1.6;
+    --text-lg: 1.25rem;
+    --text-lg--line-height: 1.5;
+    --text-xl: 1.4375rem;
+    --text-xl--line-height: 1.4;
+    --text-2xl: 1.75rem;
+    --text-2xl--line-height: 1.3;
+    --text-3xl: 2.125rem;
+    --text-3xl--line-height: 1.2;
+    --text-4xl: 2.5rem;
+    --text-4xl--line-height: 1.15;
+
+    /* Grey secondary text one step darker (WCAG AA contrast on white). */
+    --color-slate-400: #64748b;
+    --color-slate-500: #475569;
+}
+
+/* Accessibility panel (partials/a11y.blade.php, resources/js/a11y.js). */
+html[data-text-size='1'] { font-size: 112.5%; }
+html[data-text-size='2'] { font-size: 125%; }
+html[data-text-size='3'] { font-size: 137.5%; }
+html[data-text-size='4'] { font-size: 150%; }
+html[data-links='underline'] a:not([class*='btn']) { text-decoration: underline; text-underline-offset: 2px; }
+.a11y-swatch[aria-pressed='true'] { outline: 3px solid var(--color-brand); outline-offset: 2px; }
+
+/* Backgrounds: the palette is CSS variables (Tailwind v4), so themes swap the variables. */
+html[data-theme='white'] {
+    --color-page: #ffffff;
+    --color-line: #000000;
+    --color-ink: #000000;
+    --color-brand: #0033cc;
+    --color-brand-dark: #001f80;
+    --color-brand-soft: #e6ecff;
+    --color-slate-300: #000000;
+    --color-slate-400: #333333;
+    --color-slate-500: #1a1a1a;
+    --color-slate-600: #000000;
+    --color-slate-700: #000000;
+    --color-slate-800: #000000;
+}
+html[data-theme='cream'] {
+    --color-page: #f3ecd6;
+    --color-white: #fffaeb;
+    --color-line: #e2d6b3;
+    --color-ink: #1f1a0e;
+    --color-slate-50: #f7efd9;
+    --color-slate-100: #efe5c8;
+    --color-slate-500: #4a4030;
+    --color-slate-600: #3b3326;
+    --color-slate-700: #2e281d;
+}
+html[data-theme='dark'] {
+    color-scheme: dark;
+    --color-page: #000000;
+    --color-white: #111111;
+    --color-black: #ffffff;
+    --color-line: #4d4d4d;
+    --color-ink: #ffffff;
+    --color-brand: #ffd60a;
+    --color-brand-dark: #ffe45c;
+    --color-brand-soft: #2b2400;
+    --color-slate-50: #1a1a1a;
+    --color-slate-100: #262626;
+    --color-slate-200: #3d3d3d;
+    --color-slate-300: #8a8a8a;
+    --color-slate-400: #cfcfcf;
+    --color-slate-500: #e0e0e0;
+    --color-slate-600: #ebebeb;
+    --color-slate-700: #f2f2f2;
+    --color-slate-800: #f7f7f7;
+    --color-slate-900: #ffffff;
+    --color-blue-50: #2b2400;
+    --color-blue-200: #ffd60a;
+    --color-blue-900: #ffd60a; /* result card: dark text on yellow */
+    --color-violet-100: #2e1f4d;
+    --color-violet-700: #d6c4ff;
+    --color-green-50: #00240f;
+    --color-green-200: #2f8f55;
+    --color-green-600: #5ee38f;
+    --color-green-700: #7ee2a8;
+    --color-green-800: #a7f3c4;
+    --color-red-50: #2b0505;
+    --color-red-200: #a33;
+    --color-red-500: #ff7070;
+    --color-red-600: #ff7070;
+    --color-red-800: #ffb3b3;
+    --color-amber-50: #2b1d00;
+    --color-amber-200: #a87a00;
+    --color-amber-300: #ffd60a;
+    --color-amber-400: #ffd60a;
+    --color-amber-800: #ffd98a;
+    --color-amber-900: #ffe4a8;
+}
+
+/* Shared UI classes (Tailwind v4 @utility so they can be combined with @apply). */
+@utility card { @apply rounded-2xl border border-line bg-white p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]; }
+@utility label { @apply mb-1.5 block text-sm font-semibold text-slate-800; }
+@utility input { @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-ink shadow-none placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/15 focus:outline-none; }
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:ring-4 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50; }
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-dark focus:ring-brand/25; }
+@utility btn-secondary { @apply btn border border-slate-300 bg-white text-ink hover:bg-slate-50 focus:ring-slate-200; }
+@utility btn-link { @apply text-sm font-semibold text-brand underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-slate-400 disabled:no-underline; }
+@utility back-link { @apply inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-ink; }
+@utility field-error { @apply mt-1.5 text-sm text-red-600; }
+@utility hint { @apply mt-1.5 text-sm text-slate-500; }
+@utility req { @apply text-red-600; }
+@utility alert-success { @apply rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800; }
+@utility alert-error { @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800; }
+@utility alert-warn { @apply rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900; }
+@utility pill { @apply inline-flex items-center rounded-md bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-700; }
+@utility pill-iv { @apply inline-flex items-center rounded-md bg-violet-100 px-2 py-0.5 text-xs font-semibold text-violet-700; }
+@utility th { @apply px-5 py-3 text-left text-xs font-semibold tracking-wide text-slate-500 uppercase; }
+@utility td { @apply px-5 py-3.5 whitespace-nowrap; }
+@utility section-title { @apply text-lg font-semibold text-ink; }
+@utility page-title { @apply text-3xl leading-tight font-bold tracking-tight text-ink; }
+@utility page-sub { @apply mt-1 text-base text-slate-500; }
+@utility avatar { @apply inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-brand-soft text-sm font-bold text-brand; }
+
+/* Admin-edited page content (Markdown). */
+.page-content { font-size: 1.0625rem; line-height: 1.7; color: #334155; }
+.page-content > * + * { margin-top: 1em; }
+.page-content h2 { margin-top: 1.6em; font-size: 1.25rem; font-weight: 700; color: var(--color-ink); }
+.page-content h3 { margin-top: 1.4em; font-size: 1.05rem; font-weight: 700; color: var(--color-ink); }
+.page-content ul { list-style: disc; padding-left: 1.4em; }
+.page-content ol { list-style: decimal; padding-left: 1.4em; }
+.page-content a { color: var(--color-brand); text-decoration: underline; }
+.page-content strong { color: var(--color-ink); }
+.page-content blockquote { border-left: 3px solid var(--color-line); padding-left: 1em; color: #64748b; }
+.page-content table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.page-content th, .page-content td { border: 1px solid var(--color-line); padding: 6px 10px; text-align: left; }
+
+/* Page editor (resources/js/page-editor.js). Tiptap CSS injection is off for CSP. */
+.editor-btn { border-radius: 6px; padding: 4px 9px; font-size: 0.875rem; color: #334155; }
+.editor-btn:hover { background: #f1f5f9; }
+.editor-btn.is-active { background: var(--color-brand-soft); color: var(--color-brand); }
+.ProseMirror { white-space: pre-wrap; word-wrap: break-word; }
+.ProseMirror img.ProseMirror-selectednode { outline: 3px solid var(--color-brand); }
+.page-content img { max-width: 100%; height: auto; border-radius: 10px; }
+.page-content hr { border: 0; border-top: 1px solid var(--color-line); }
+
+/* Live validation (resources/js/form-validation.js). */
+.input[aria-invalid='true'] { border-color: var(--color-red-500); }
+
+/* Print only the results (resources/js/print.js). */
+#print-root { display: none; }
+@media print {
+    body.is-printing > :not(#print-root) { display: none !important; }
+    body.is-printing #print-root { display: block; padding: 0; font-size: 12px; }
+    #print-root .print-head { margin-bottom: 12px; border-bottom: 1px solid #cbd5e1; padding-bottom: 8px; }
+    #print-root .print-brand { font-weight: 700; }
+    #print-root h1 { font-size: 18px; font-weight: 700; }
+    #print-root .print-date { color: #64748b; font-size: 11px; }
+    #print-root > * + * { margin-top: 12px; }
+    #print-root .overflow-x-auto, #print-root .overflow-hidden, #print-root .overflow-auto { overflow: visible !important; }
+    #print-root .card, #print-root section { box-shadow: none !important; break-inside: auto; }
+    #print-root tr { break-inside: avoid; }
+    #print-root a { color: inherit; text-decoration: none; }
+    #print-root .td, #print-root .th { white-space: normal; padding: 4px 8px; }
+}
+
+@layer base {
+    html { -webkit-font-smoothing: antialiased; }
+    body { @apply bg-page font-sans text-ink; }
+    meter::-webkit-meter-optimum-value { background: var(--color-brand); }
+}
