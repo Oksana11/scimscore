@@ -1,6 +1,8 @@
 // Accessibility panel (partials/a11y.blade.php): text size 100–150 %, background theme, link
 // underlines. Saved in this browser (localStorage "a11y"); partials/a11y-init.blade.php applies
 // it before the first paint. Display only, nothing is sent to the server.
+import { setSpeech, speechSupported } from './speech';
+
 const KEY = 'a11y';
 const SIZES = [100, 112.5, 125, 137.5, 150];
 const THEMES = ['', 'white', 'cream', 'dark'];
@@ -14,15 +16,16 @@ function read() {
             size: Number.isInteger(s.size) && s.size >= 0 && s.size < SIZES.length ? s.size : 0,
             theme: THEMES.includes(s.theme) ? s.theme : '',
             links: s.links === true,
+            speech: s.speech === true,
         };
     } catch {
-        return { size: 0, theme: '', links: false };
+        return { size: 0, theme: '', links: false, speech: false };
     }
 }
 
 function save(s) {
     try {
-        if (s.size === 0 && s.theme === '' && !s.links) localStorage.removeItem(KEY);
+        if (s.size === 0 && s.theme === '' && !s.links && !s.speech) localStorage.removeItem(KEY);
         else localStorage.setItem(KEY, JSON.stringify(s));
     } catch {
         // storage unavailable: settings apply to this page only
@@ -42,6 +45,9 @@ function apply(s, widget) {
     widget.querySelector('[data-a11y-size="1"]').disabled = s.size === SIZES.length - 1;
     widget.querySelectorAll('[data-a11y-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.a11yTheme === s.theme)));
     widget.querySelector('[data-a11y-links]').checked = s.links;
+    const speech = widget.querySelector('[data-a11y-speech]');
+    if (speech) speech.checked = s.speech;
+    setSpeech(s.speech);
 }
 
 export function initA11y(widget) {
@@ -86,7 +92,10 @@ export function initA11y(widget) {
         b.addEventListener('click', () => update({ theme: b.dataset.a11yTheme })),
     );
     widget.querySelector('[data-a11y-links]').addEventListener('change', (e) => update({ links: e.target.checked }));
-    widget.querySelector('[data-a11y-reset]').addEventListener('click', () => update({ size: 0, theme: '', links: false }));
+    const speech = widget.querySelector('[data-a11y-speech]');
+    if (speechSupported) speech?.addEventListener('change', (e) => update({ speech: e.target.checked }));
+    else speech?.closest('label')?.remove();
+    widget.querySelector('[data-a11y-reset]').addEventListener('click', () => update({ size: 0, theme: '', links: false, speech: false }));
 
     apply(state, widget);
 }

@@ -26,6 +26,10 @@
         <label class="mt-5 flex cursor-pointer items-center gap-3 text-sm font-semibold text-slate-700">
             <input type="checkbox" class="size-5 shrink-0 accent-brand" data-a11y-links> Underline links
         </label>
+        <label class="mt-3 flex cursor-pointer items-start gap-3 text-sm font-semibold text-slate-700">
+            <input type="checkbox" class="mt-0.5 size-5 shrink-0 accent-brand" data-a11y-speech>
+            <span>Read aloud<span class="mt-0.5 block font-normal text-slate-500">Click any text to hear it; questionnaire items get a “Read” button. Esc stops.</span></span>
+        </label>
 
         <button type="button" class="btn-link mt-5" data-a11y-reset>Reset all</button>
     </div>

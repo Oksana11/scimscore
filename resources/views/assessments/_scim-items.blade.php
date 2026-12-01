@@ -25,9 +25,9 @@
                         @include('assessments._transfer', ['item' => $items->first()])
                         @continue
                     @endif
-                    <div @class(['rounded-2xl border border-line bg-slate-50/70 p-4 sm:p-5' => $grouped])>
+                    <div @class(['rounded-2xl border border-line bg-slate-50/70 p-4 sm:p-5' => $grouped]) @if ($grouped) data-scim-group @endif>
                         @if ($grouped)
-                            <p class="font-semibold text-brand">{{ rtrim($items->first()['number'], 'AB') }}: {{ $groupKey }}</p>
+                            <p class="font-semibold text-brand" data-scim-group-title>{{ rtrim($items->first()['number'], 'AB') }}: {{ $groupKey }}</p>
                             @if (! empty($items->first()['group_description']))
                                 <p class="mt-0.5 text-sm text-slate-500 italic">{{ $items->first()['group_description'] }}</p>
                             @endif
