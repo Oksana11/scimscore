@@ -3,7 +3,7 @@
 @php $pre = $prefill ?? []; @endphp
 <div class="space-y-5" data-scim-form>
     <div class="flex items-baseline justify-between">
-        <h2 class="text-xl font-bold">SCIM Scores</h2>
+        <h2 class="text-xl font-bold">SCIM {{ $definition->version->value }} Scores</h2>
         <span class="text-sm text-slate-500">{{ $definition->itemCount() }} items · {{ count($definition->sections()) }} domains · 0–100</span>
     </div>
 

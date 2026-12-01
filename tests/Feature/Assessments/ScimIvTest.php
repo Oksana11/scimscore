@@ -198,6 +198,7 @@ class ScimIvTest extends TestCase
         [$user, $patient] = $this->doctorWithPatient();
 
         $this->actingAs($user)->get($this->url($patient, '/create?version=IV'))->assertOk()
+            ->assertSee('SCIM IV Scores')
             ->assertSee('Select a patient type to show the transfer activities')
             ->assertSee('Current · Score', false)
             ->assertDontSee('Previous · Score', false)
