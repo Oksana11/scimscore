@@ -13,23 +13,23 @@
 
     <div class="mx-auto mt-8 grid max-w-5xl gap-5 md:grid-cols-2">
         <div class="relative flex flex-col rounded-2xl bg-brand p-7 text-white shadow-[0_18px_40px_-18px_rgba(37,99,235,0.7)]">
-            <span class="absolute top-5 right-5 rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold tracking-wider uppercase">Recommended</span>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-3">
                 <span class="flex size-10 items-center justify-center rounded-xl bg-white/15"><x-icon name="user" /></span>
                 <h2 class="text-xl font-bold">Sign in or create an account</h2>
+                <span class="ml-auto rounded-full bg-white/20 px-2.5 py-1 text-xs font-bold tracking-wider uppercase">Recommended</span>
             </div>
-            <p class="mt-4 text-base leading-relaxed text-blue-50">
+            <p class="mt-4 text-base leading-relaxed text-white/90">
                 One step for new and returning users: enter your email and we'll send a one-time code. Registered users are signed in;
                 new emails get an account. No password.
             </p>
             <ul class="mt-4 space-y-1.5 text-base">
-                <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-blue-200" /> Save assessments to anonymous patients</li>
-                <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-blue-200" /> View history and compare over time</li>
-                <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-blue-200" /> Filter your data and export PDF / Excel</li>
+                <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-white/75" /> Save assessments to anonymous patients</li>
+                <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-white/75" /> View history and compare over time</li>
+                <li class="flex items-center gap-2"><x-icon name="check" class="size-4 text-white/75" /> Filter your data and export PDF / Excel</li>
             </ul>
             <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="btn mt-6 w-full bg-white py-3 text-base text-brand-dark hover:bg-blue-50 focus:ring-white/40">Continue with email →</a>
             @guest
-                <p class="mt-3 text-center text-sm text-blue-100">Already have an account? <a href="{{ route('login') }}" class="font-bold text-white underline">Sign in</a></p>
+                <p class="mt-3 text-center text-sm text-white/85">Already have an account? <a href="{{ route('login') }}" class="font-bold text-white underline">Sign in</a></p>
             @endguest
         </div>
 

@@ -5,22 +5,22 @@
 @endphp
 <div class="grid gap-5 lg:grid-cols-2">
     <div class="rounded-2xl bg-blue-900 p-7 text-white">
-        <p class="text-xs font-bold tracking-[0.14em] text-blue-200 uppercase">SCIM total</p>
-        <p class="mt-2"><span class="text-6xl font-bold tabular-nums">{{ $r->total }}</span><span class="ml-1 text-2xl text-blue-200">/ 100</span></p>
+        <p class="text-xs font-bold tracking-[0.14em] text-white/70 uppercase">SCIM total</p>
+        <p class="mt-2"><span class="text-6xl font-bold tabular-nums">{{ $r->total }}</span><span class="ml-1 text-2xl text-white/60">/ 100</span></p>
         <div class="mt-5 grid grid-cols-2 gap-4 border-t border-white/20 pt-4">
             <div>
-                <p class="text-sm text-blue-100">SCI-ARMI</p>
-                <p class="text-xs text-blue-300">Adapted for SCIM {{ $assessment->scim_version->value }}</p>
+                <p class="text-sm text-white/85">SCI-ARMI</p>
+                <p class="text-xs text-white/60">Adapted for SCIM {{ $assessment->scim_version->value }}</p>
             </div>
             <p class="text-right text-3xl font-bold tabular-nums">{{ $r->sciarmi_total !== null ? ((float) $r->sciarmi_total).'%' : '—' }}</p>
             <div>
-                <p class="text-sm text-blue-100">SCIM grade</p>
-                <p class="text-xs text-blue-300">Nearest reference profile</p>
+                <p class="text-sm text-white/85">SCIM grade</p>
+                <p class="text-xs text-white/60">Nearest reference profile</p>
             </div>
             <p class="text-right text-3xl font-bold">{{ $r->grade ?? '—' }}</p>
         </div>
         @if ($r->sciarmi_total === null)
-            <p class="mt-3 text-xs text-blue-200">SCI-ARMI requires AMS, age and gender.</p>
+            <p class="mt-3 text-xs text-white/70">SCI-ARMI requires AMS, age and gender.</p>
         @endif
     </div>
 
