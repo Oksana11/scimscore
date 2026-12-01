@@ -29,7 +29,7 @@
         @endphp
 
         @if ($warn)
-            <section class="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-[15px] text-amber-950" role="alert">
+            <section class="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-5 text-base text-amber-950" role="alert">
                 <h2 class="flex items-center gap-2 font-bold"><x-icon name="alert" class="size-5" /> Possible duplicate — please check before saving</h2>
 
                 @if (! empty($dup['similar_own']))

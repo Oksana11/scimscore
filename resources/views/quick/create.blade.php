@@ -15,7 +15,7 @@
         </div>
 
         <div class="card mt-5 flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
-            <p class="text-[15px] text-slate-500">
+            <p class="text-base text-slate-500">
                 <span class="mr-2 rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand">Step 2 of 3</span>
                 Caregiver: <strong class="text-ink">{{ $caregiver['profession'] }} · {{ $caregiver['country'] }} · {{ $caregiver['institution'] }}</strong>
             </p>
@@ -57,7 +57,7 @@
                         <legend class="label">Patient gender <span class="req">*</span></legend>
                         <div class="grid grid-cols-2 gap-2">
                             @foreach ($genders as $g)
-                                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-[15px] font-semibold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand">
+                                <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base font-semibold has-[:checked]:border-brand has-[:checked]:bg-brand-soft has-[:checked]:text-brand">
                                     <input type="radio" name="gender" value="{{ $g->value }}" class="size-4 accent-brand" @checked((string) old('gender') === (string) $g->value) required> {{ $g->label() }}
                                 </label>
                             @endforeach
@@ -107,7 +107,7 @@
             <div class="card space-y-4">
                 @include('assessments._consent')
                 <div class="flex justify-end">
-                    <button type="submit" class="btn-primary px-6 py-3 text-[15px]">Calculate SCIM →</button>
+                    <button type="submit" class="btn-primary px-6 py-3 text-base">Calculate SCIM →</button>
                 </div>
             </div>
         </form>

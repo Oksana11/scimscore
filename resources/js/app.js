@@ -3,9 +3,11 @@ import { initResendTimer } from './resend-timer';
 import { initScimForm } from './scim-form';
 import { initFormValidation } from './form-validation';
 import { initDateInput } from './date-input';
+import { initTextSize } from './text-size';
 import { initPrint } from './print';
 import { initTotpQr } from './totp-qr';
 
+document.querySelectorAll('[data-text-size-switcher]').forEach(initTextSize);
 document.querySelectorAll('input[type="date"]').forEach(initDateInput);
 document.querySelectorAll('[data-institution-picker]').forEach(initInstitutionPicker);
 document.querySelectorAll('[data-resend]').forEach(initResendTimer);

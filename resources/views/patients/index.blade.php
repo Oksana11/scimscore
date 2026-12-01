@@ -33,11 +33,11 @@
 
     <section id="patients-table" class="card mt-4 overflow-hidden p-0">
         <div class="flex items-center justify-between px-5 py-3.5">
-            <p class="text-[15px] text-slate-600">{{ $patients->total() }} patients</p>
+            <p class="text-base text-slate-600">{{ $patients->total() }} patients</p>
             <button type="button" class="btn-secondary py-1.5 print:hidden" data-print="#patients-table" data-print-title="My Patients"><x-icon name="print" class="size-4" /> Print</button>
         </div>
         <div class="overflow-x-auto">
-            <table class="w-full text-[15px]">
+            <table class="w-full text-base">
                 <thead class="border-y border-line"><tr>
                     <th class="th">Patient</th><th class="th">System ID</th><th class="th">Level · AIS</th><th class="th">Visits</th><th class="th">Last assessment</th><th class="th">Version</th><th class="th">Total</th>
                 </tr></thead>

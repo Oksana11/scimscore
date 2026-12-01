@@ -127,7 +127,7 @@
     <p class="mt-4 text-sm text-slate-600">{{ $assessments->total() }} assessments</p>
 
     <div class="card mt-2 overflow-x-auto p-0">
-        <table class="w-full text-[15px]">
+        <table class="w-full text-base">
             <thead class="border-b border-line">
                 <tr>
                     <th class="th">Date</th>

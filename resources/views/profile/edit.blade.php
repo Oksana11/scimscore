@@ -21,7 +21,7 @@
             <div class="flex flex-wrap items-center justify-between gap-4">
                 <div>
                     <h2 class="section-title">Sign-in email</h2>
-                    <p class="mt-1 text-[15px] text-slate-600">{{ $user->email }}</p>
+                    <p class="mt-1 text-base text-slate-600">{{ $user->email }}</p>
                 </div>
                 @unless ($pendingEmail)
                     <a href="#change-email" class="btn-secondary">Change email</a>

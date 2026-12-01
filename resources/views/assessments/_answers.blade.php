@@ -9,7 +9,7 @@
                     $label = isset($item['options']) ? (collect($item['options'])->firstWhere('score', $score)['label'] ?? '—') : ($assessment->transferSummary() ?? '—');
                     $name = isset($item['group']) ? \Illuminate\Support\Str::before($item['group'], ' (').' — '.mb_strtolower($item['title']) : \Illuminate\Support\Str::before($item['title'], ' (');
                 @endphp
-                <div class="flex items-start justify-between gap-3 border-b border-line py-2.5 text-[15px]" title="{{ $label }}">
+                <div class="flex items-start justify-between gap-3 border-b border-line py-2.5 text-base" title="{{ $label }}">
                     <span><span class="mr-1.5 font-mono text-sm text-slate-400">{{ $item['number'] }}</span>{{ $name }}</span>
                     <strong class="tabular-nums">{{ $score }}</strong>
                 </div>

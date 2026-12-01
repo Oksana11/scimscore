@@ -14,14 +14,14 @@
           class="scroll-mt-28 rounded-xl aria-[invalid=true]:ring-2 aria-[invalid=true]:ring-red-300 aria-[invalid=true]:ring-offset-4">
     <legend class="sr-only">{{ $item['number'] }}: {{ $item['title'] }}</legend>
     <div class="flex items-start justify-between gap-3">
-        <p class="text-[15px] font-semibold text-ink" aria-hidden="true">{{ $item['number'] }}: {{ $item['title'] }} <span class="req">*</span></p>
+        <p class="text-base font-semibold text-ink" aria-hidden="true">{{ $item['number'] }}: {{ $item['title'] }} <span class="req">*</span></p>
         <span class="max-w-[45%] rounded-xl bg-amber-50 px-3 py-1 text-right text-xs font-medium text-amber-800" data-transfer-badge @if ($type) hidden @endif>Select a patient type to show the transfer activities</span>
     </div>
     <p class="mt-1 mb-3 text-sm text-slate-500 italic">{{ $item['description'] }}</p>
 
     <div class="flex flex-wrap gap-2">
         @foreach ($item['patient_types'] as $pt)
-            <label class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-line px-4 py-2 text-[15px] font-medium text-slate-700 hover:bg-slate-50 has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50 has-[:checked]:text-ink">
+            <label class="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border border-line px-4 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 has-[:checked]:border-blue-200 has-[:checked]:bg-blue-50 has-[:checked]:text-ink">
                 <input type="radio" class="size-4 shrink-0 accent-brand" name="transfer_type" value="{{ $pt['key'] }}" data-transfer-type @checked($type === $pt['key']) required>
                 {{ $pt['label'] }}
             </label>

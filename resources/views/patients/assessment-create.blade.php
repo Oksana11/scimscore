@@ -27,7 +27,7 @@
         </div>
 
         @if ($draft && $draftLoaded)
-            <div class="card mt-5 flex flex-wrap items-center justify-between gap-3 border-amber-200 bg-amber-50 px-5 py-3 text-[15px] text-amber-900">
+            <div class="card mt-5 flex flex-wrap items-center justify-between gap-3 border-amber-200 bg-amber-50 px-5 py-3 text-base text-amber-900">
                 <span>Draft saved {{ $draft->updated_at->format('j M Y, H:i') }} is loaded. Complete it, or discard it to start over.</span>
                 <form method="POST" action="{{ route('patients.assessments.draft.destroy', $patient) }}">
                     @csrf @method('DELETE')
@@ -35,7 +35,7 @@
                 </form>
             </div>
         @elseif ($draft)
-            <div class="card mt-5 px-5 py-3 text-[15px] text-slate-600">
+            <div class="card mt-5 px-5 py-3 text-base text-slate-600">
                 There is an unfinished SCIM {{ $draft->scim_version->value }} draft for this patient.
                 <a href="{{ route('patients.assessments.create', [$patient, 'version' => $draft->scim_version->value]) }}" class="font-semibold text-brand hover:underline">Open the draft</a>
             </div>
@@ -94,8 +94,8 @@
             <div class="card space-y-4">
                 @include('assessments._consent')
                 <div class="flex flex-wrap items-center justify-end gap-3">
-                    <button type="submit" class="btn-secondary px-5 py-3 text-[15px]" formaction="{{ route('patients.assessments.draft', $patient) }}" data-scim-draft>Save draft</button>
-                    <button type="submit" class="btn-primary px-6 py-3 text-[15px]">Complete &amp; save →</button>
+                    <button type="submit" class="btn-secondary px-5 py-3 text-base" formaction="{{ route('patients.assessments.draft', $patient) }}" data-scim-draft>Save draft</button>
+                    <button type="submit" class="btn-primary px-6 py-3 text-base">Complete &amp; save →</button>
                 </div>
                 <p class="hint text-right">A draft can be saved with empty items. A completed assessment can't be changed.</p>
             </div>

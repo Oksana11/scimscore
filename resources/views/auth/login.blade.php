@@ -7,7 +7,7 @@
         <a href="{{ route('home') }}" class="back-link"><x-icon name="chevron-left" class="size-4" /> Back</a>
         <div class="card mt-3 p-9">
             <h1 class="text-2xl font-bold">Sign in or create an account</h1>
-            <p class="mt-2 text-[15px] text-slate-500">Enter your email and we'll send you a 6-digit code.</p>
+            <p class="mt-2 text-base text-slate-500">Enter your email and we'll send you a 6-digit code.</p>
 
             <form method="POST" action="{{ route('login.send') }}" class="mt-7 space-y-5" novalidate>
                 @csrf
@@ -27,7 +27,7 @@
                 </label>
                 @error('accept_terms') <p class="field-error">You must accept the terms to continue.</p> @enderror
 
-                <button type="submit" class="btn-primary w-full py-3 text-[15px]">Send code →</button>
+                <button type="submit" class="btn-primary w-full py-3 text-base">Send code →</button>
             </form>
             <p class="mt-5 text-center text-xs text-slate-500">No passwords are stored. We verify your email with a one-time code. Patient data is kept anonymous.</p>
         </div>

@@ -8,6 +8,7 @@
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    @include('partials.text-size-init')
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
@@ -27,8 +28,11 @@
                     <a href="{{ route('admin.emails') }}" class="hover:underline">Emails</a>
                     <a href="{{ route('admin.admins') }}" class="hover:underline">Admins</a>
                     <a href="{{ route('admin.audit') }}" class="hover:underline">Audit log</a>
+                    @include('partials.text-size', ['dark' => true])
                     <form method="POST" action="{{ route('admin.logout') }}">@csrf<button class="rounded border border-white/30 px-3 py-1 hover:bg-white/10">Sign out</button></form>
                 </nav>
+            @else
+                @include('partials.text-size', ['dark' => true])
             @endauth
         </div>
     </header>
