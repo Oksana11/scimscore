@@ -374,7 +374,7 @@
             6,
             7
           ],
-          "score_note": "Score mapping: 0 = assisted/supervised in all 9; 1 = independent in 1–2; 2 = 3–4; 3 = 5; 4 = 6; 5 = 7; 6 = 8; 7 = all 9."
+          "score_note": "The system calculates the score for item 10 automatically, based on how many activities you marked. Activities marked → score: 0 → 0 · 1–2 → 1 · 3–4 → 2 · 5 → 3 · 6 → 4 · 7 → 5 · 8 → 6 · 9 → 7."
         },
         {
           "key": "q11",
