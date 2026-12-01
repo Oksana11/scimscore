@@ -18,7 +18,7 @@
             <span class="flex size-11 shrink-0 items-center justify-center rounded-xl bg-white/15"><x-icon name="search" /></span>
             <span>
                 <span class="block text-lg font-bold">Follow-up — Existing Patient</span>
-                <span class="mt-1 block text-base text-blue-100">Search your patients first, then add an assessment to their history.</span>
+                <span class="mt-1 block text-base text-white/85">Search your patients first, then add an assessment to their history.</span>
             </span>
         </a>
     </div>
