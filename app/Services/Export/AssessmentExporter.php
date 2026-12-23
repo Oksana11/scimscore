@@ -151,7 +151,8 @@ final class AssessmentExporter
             $iii ? array_map('strtoupper', self::ITEM_KEYS) : [],
             $iv ? array_map('strtoupper', self::IV_KEYS) : [],
             $iv ? ['Q10 patient type', 'Q10 activities 1–9 (1 = independent)'] : [],
-            ['Self-care', 'Respiration & sphincter', 'Mobility', 'SCIM total', 'SCI-ARMI'],
+            ['Self-care', 'Respiration & sphincter', 'Mobility', 'SCIM total', 'SCI-ARMI',
+                'SCI-ARMI self-care', 'SCI-ARMI respiration & sphincter', 'SCI-ARMI mobility'],
             $iii ? ['Grade'] : [],
             ['Algorithm'],
         );
@@ -208,6 +209,9 @@ final class AssessmentExporter
             $r->mobility,
             $r->total,
             $r->sciarmi_total === null ? null : (float) $r->sciarmi_total,
+            $r->sciarmi_self_care === null ? null : (float) $r->sciarmi_self_care,
+            $r->sciarmi_respiration_sphincter === null ? null : (float) $r->sciarmi_respiration_sphincter,
+            $r->sciarmi_mobility === null ? null : (float) $r->sciarmi_mobility,
         ], $iii ? [$r->grade] : [], [
             $a->calc_version,
         ]);

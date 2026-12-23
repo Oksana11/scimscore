@@ -75,6 +75,7 @@ class ScimIvTest extends TestCase
         $this->assertSame('AB', $a->examiner);
         $this->assertNull($a->result->grade);
         $this->assertNotNull($a->result->sciarmi_total);
+        $this->assertSame(['91.25', '92.70', '54.65'], [$a->result->sciarmi_self_care, $a->result->sciarmi_respiration_sphincter, $a->result->sciarmi_mobility]);
 
         // encrypted at rest
         $raw = DB::table('assessments')->where('id', $a->id)->first();
@@ -82,7 +83,7 @@ class ScimIvTest extends TestCase
         $this->assertNotSame('AB', $raw->examiner);
 
         $this->get("/assessments/{$a->public_id}")->assertOk()
-            ->assertSee('Transfers')->assertSee('Patient in WC: Transfer — 5 of 9 activities')->assertSee('Examiner: AB');
+            ->assertSee('Transfers')->assertSee('91.25%')->assertSee('Patient in WC: Transfer — 5 of 9 activities')->assertSee('Examiner: AB');
     }
 
     public function test_invalid_or_incomplete_scim_iv_is_rejected(): void

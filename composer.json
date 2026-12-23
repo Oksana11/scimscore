@@ -87,6 +87,11 @@
         },
         "platform": {
             "php": "8.3.36"
+        },
+        "audit": {
+            "ignore": {
+                "PKSA-fzw3-cjhk-3239": "OpenSpout ODS/XLSX readers only; the app never reads spreadsheets, it only writes XLSX. Fixed release 5.16.1 needs PHP 8.4 (server: 8.3). Revisit with the PHP 8.4 upgrade."
+            }
         }
     },
     "minimum-stability": "stable",

@@ -28,9 +28,9 @@
             @if ($assessment->examiner)
                 <tr><td style="padding:6px 0">Examiner</td><td align="right" style="padding:6px 0">{{ $assessment->examiner }}</td></tr>
             @endif
-            <tr><td style="{{ $cell }}">Self-Care</td><td align="right" style="{{ $cell }}">{{ $r->self_care }} / {{ $max('self_care', 20) }}</td></tr>
-            <tr><td style="padding:6px 0">Respiration and Sphincter Management</td><td align="right" style="padding:6px 0">{{ $r->respiration_sphincter }} / {{ $max('respiration_sphincter', 40) }}</td></tr>
-            <tr><td style="padding:6px 0">Mobility</td><td align="right" style="padding:6px 0">{{ $r->mobility }} / {{ $max('mobility', 40) }}</td></tr>
+            <tr><td style="{{ $cell }}">Self-Care</td><td align="right" style="{{ $cell }}">{{ $r->self_care }} / {{ $max('self_care', 20) }} · SCI-ARMI {{ $r->sciarmi_self_care ?? '—' }}</td></tr>
+            <tr><td style="padding:6px 0">Respiration and Sphincter Management</td><td align="right" style="padding:6px 0">{{ $r->respiration_sphincter }} / {{ $max('respiration_sphincter', 40) }} · SCI-ARMI {{ $r->sciarmi_respiration_sphincter ?? '—' }}</td></tr>
+            <tr><td style="padding:6px 0">Mobility</td><td align="right" style="padding:6px 0">{{ $r->mobility }} / {{ $max('mobility', 40) }} · SCI-ARMI {{ $r->sciarmi_mobility ?? '—' }}</td></tr>
             <tr><td style="{{ $cell }}"><strong>SCIM total</strong></td><td align="right" style="{{ $cell }}"><strong>{{ $r->total }} / 100</strong></td></tr>
             <tr><td style="padding:6px 0"><strong>SCI-ARMI</strong></td><td align="right" style="padding:6px 0"><strong>{{ $r->sciarmi_total ?? '—' }}</strong></td></tr>
             @if ($definition->gradeReferences() !== null)
