@@ -83,7 +83,7 @@ class ScimIvTest extends TestCase
         $this->assertNotSame('AB', $raw->examiner);
 
         $this->get("/assessments/{$a->public_id}")->assertOk()
-            ->assertSee('Transfers')->assertSee('91.25%')->assertSee('Patient in WC: Transfer — 5 of 9 activities')->assertSee('Examiner: AB');
+            ->assertSee('Transfers')->assertSee('91.25')->assertDontSee('91.25%')->assertSee('Patient in WC: Transfer — 5 of 9 activities')->assertSee('Examiner: AB');
     }
 
     public function test_invalid_or_incomplete_scim_iv_is_rejected(): void
