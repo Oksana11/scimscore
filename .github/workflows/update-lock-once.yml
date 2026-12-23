@@ -17,8 +17,6 @@ jobs:
           tools: composer:v2
       - name: Update packages with security advisories
         run: |
-          # OpenSpout 4.x is affected up to 5.16.0 (readers; we only write XLSX) - move to the fixed 5.x
-          composer require 'openspout/openspout:^5.16.1' --no-install --no-update --no-scripts --no-interaction
           composer update laravel/framework guzzlehttp/guzzle laravel/pint league/commonmark nesbot/carbon openspout/openspout \
             symfony/error-handler symfony/http-foundation symfony/http-kernel symfony/mailer symfony/mime symfony/routing vlucas/phpdotenv \
             --with-all-dependencies --no-install --no-scripts --no-interaction
@@ -30,5 +28,5 @@ jobs:
           git rm -q .github/workflows/update-lock-once.yml
           git add composer.json composer.lock
           git diff --cached --stat
-          git commit -m 'composer: security updates (Laravel, Guzzle, Symfony, CommonMark, Carbon, OpenSpout 5, phpdotenv, Pint)'
+          git commit -m 'composer: security updates (Laravel, Guzzle, Symfony, CommonMark, Carbon, phpdotenv, Pint)'
           git push
