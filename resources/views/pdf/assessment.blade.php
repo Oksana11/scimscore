@@ -36,12 +36,14 @@
 
 <h2>Result</h2>
 <table>
-    <tr><td>Self-Care</td><td class="num">{{ $r->self_care }} / 20</td></tr>
-    <tr><td>Respiration and Sphincter Management</td><td class="num">{{ $r->respiration_sphincter }} / 40</td></tr>
-    <tr><td>Mobility</td><td class="num">{{ $r->mobility }} / 40</td></tr>
-    <tr><td class="big">SCIM total</td><td class="num big">{{ $r->total }} / 100</td></tr>
-    <tr><td class="big">SCI-ARMI</td><td class="num big">{{ $r->sciarmi_total ?? '—' }}</td></tr>
-    <tr><td class="big">SCIM grade</td><td class="num big">{{ $r->grade ?? '—' }}</td></tr>
+    <tr><th></th><th class="num">Score</th><th class="num">SCI-ARMI</th></tr>
+    <tr><td>Self-Care</td><td class="num">{{ $r->self_care }} / 20</td><td class="num">{{ $r->sciarmi_self_care ?? '—' }}</td></tr>
+    <tr><td>Respiration and Sphincter Management</td><td class="num">{{ $r->respiration_sphincter }} / 40</td><td class="num">{{ $r->sciarmi_respiration_sphincter ?? '—' }}</td></tr>
+    <tr><td>Mobility</td><td class="num">{{ $r->mobility }} / 40</td><td class="num">{{ $r->sciarmi_mobility ?? '—' }}</td></tr>
+    <tr><td class="big">SCIM total</td><td class="num big">{{ $r->total }} / 100</td><td class="num big">{{ $r->sciarmi_total ?? '—' }}</td></tr>
+    @if ($definition->gradeReferences() !== null)
+        <tr><td class="big">SCIM grade</td><td class="num big" colspan="2">{{ $r->grade ?? '—' }}</td></tr>
+    @endif
 </table>
 
 <h2>Answers</h2>

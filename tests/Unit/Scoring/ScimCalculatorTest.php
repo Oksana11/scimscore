@@ -63,12 +63,25 @@ class ScimCalculatorTest extends TestCase
         $this->assertSame(11, $r->mobility);
         // 100 · 50 / (30.6 + 1.225·50 − 0.00474·50² − 0.126·40 − 1.96·0)
         $this->assertSame(66.7, $r->sciarmiTotal);
-        // Sections: plain sums only
-        $this->assertNull($r->sciarmiSelfCare);
-        $this->assertNull($r->sciarmiRespirationSphincter);
-        $this->assertNull($r->sciarmiMobility);
+        // Sections: formulas of the original site, AMS only
+        $this->assertSame(79.08, $r->sciarmiSelfCare);            // 100 · 13 / (8.139 − 0.001·50² + 0.216·50)
+        $this->assertSame(73.04, $r->sciarmiRespirationSphincter); // 100 · 26 / (14.097 − 0.003·50² + 0.58·50)
+        $this->assertSame(50.1, $r->sciarmiMobility);              // 100 · 11 / (−4.293 − 0.002·50² + 0.625·50)
         $this->assertSame('E', $r->grade);
-        $this->assertSame('iii-2026.1', $r->calcVersion);
+        $this->assertSame('iii-2026.2', $r->calcVersion);
+    }
+
+    public function test_section_sci_armi_matches_the_original_site(): void
+    {
+        // scimscore.com (old site), 23.12.2026: AMS 3, sections 9 / 23 / 21 → 102.529…, 145.477…, −862.07
+        $s = ScimCalculator::sectionSciarmi(['self_care' => 9, 'respiration_sphincter' => 23, 'mobility' => 21], 3);
+
+        $this->assertSame(102.53, $s['self_care']);
+        $this->assertSame(145.48, $s['respiration_sphincter']);
+        $this->assertNull($s['mobility']); // expected score −2.436: undefined, not a negative index
+
+        $this->assertSame(['self_care' => null, 'respiration_sphincter' => null, 'mobility' => null],
+            ScimCalculator::sectionSciarmi(['self_care' => 9, 'respiration_sphincter' => 23, 'mobility' => 21], null));
     }
 
     public function test_female_sex_term_is_applied(): void
@@ -188,7 +201,7 @@ class ScimCalculatorTest extends TestCase
         $this->assertSame(3, $r->answers['q10']);
         $this->assertSame(['type' => 'wc', 'marks' => self::IV_EXAMPLE_MARKS], $r->transfer);
         $this->assertNull($r->grade);
-        $this->assertSame('iv-2026.1', $r->calcVersion);
+        $this->assertSame('iv-2026.2', $r->calcVersion);
     }
 
     public function test_scim_iv_maximum_and_minimum(): void
@@ -206,7 +219,7 @@ class ScimCalculatorTest extends TestCase
 
         // 100 · 60 / (30.6 + 1.225·50 − 0.00474·50² − 0.126·40)
         $this->assertSame(80.04, $male->sciarmiTotal);
-        $this->assertNull($male->sciarmiSelfCare);
+        $this->assertSame([91.25, 92.7, 54.65], [$male->sciarmiSelfCare, $male->sciarmiRespirationSphincter, $male->sciarmiMobility]);
     }
 
     public function test_scim_iv_rejects_invalid_scores_and_transfer_data(): void

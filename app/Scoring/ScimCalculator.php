@@ -10,7 +10,10 @@ use App\Enums\ScimVersion;
  *
  * SCI-ARMI (customer specification "SCIM", Google Doc — the only formula in use, for SCIM III and IV):
  *   SCI-ARMI = 100 · SCIM / (30.6 + 1.225·AMS − 0.00474·AMS² − 0.126·Age − 1.96·Sex), Sex: male 0, female 1.
- *   Sections (self-care, respiration/sphincter, mobility): plain sums only.
+ *   Sections (customer request 23.12.2026, formulas of the original scimscore.com, AMS only):
+ *     Self-care      100 · SC  / (8.139  − 0.001·AMS² + 0.216·AMS)
+ *     Resp/sphincter 100 · RSM / (14.097 − 0.003·AMS² + 0.58·AMS)
+ *     Mobility       100 · MOB / (−4.293 − 0.002·AMS² + 0.625·AMS)   (undefined for AMS ≤ 7)
  *
  * SCIM IV item 10 (transfers): score from the number of activities done without assistance,
  * 0 → 0, 1–2 → 1, 3–4 → 2, 5–9 → count − 2 (see transferScore()).
@@ -23,8 +26,8 @@ use App\Enums\ScimVersion;
 final class ScimCalculator
 {
     public const CALC_VERSION = [
-        'III' => 'iii-2026.1',
-        'IV' => 'iv-2026.1',
+        'III' => 'iii-2026.2',
+        'IV' => 'iv-2026.2',
     ];
 
     public function calculate(ScimVersion $version, ScimInput $input): ScimResult
@@ -45,6 +48,7 @@ final class ScimCalculator
         $total = array_sum($sums);
 
         $sciarmi = $this->sciarmi($total, $input);
+        $sections = self::sectionSciarmi($sums, $input->ams);
 
         [$grade, $gradeTotal] = $this->grade($definition, $answers);
 
@@ -56,9 +60,9 @@ final class ScimCalculator
             respirationSphincter: $sums['respiration_sphincter'],
             mobility: $sums['mobility'],
             sciarmiTotal: $sciarmi,
-            sciarmiSelfCare: null,
-            sciarmiRespirationSphincter: null,
-            sciarmiMobility: null,
+            sciarmiSelfCare: $sections['self_care'],
+            sciarmiRespirationSphincter: $sections['respiration_sphincter'],
+            sciarmiMobility: $sections['mobility'],
             grade: $grade,
             gradeReferenceTotal: $gradeTotal,
             answers: $answers,
@@ -92,6 +96,30 @@ final class ScimCalculator
         $sex = $input->gender === Gender::Female ? 1 : 0;
 
         return $this->ratio($total, 30.6 + 1.225 * $input->ams - 0.00474 * $input->ams ** 2 - 0.126 * $input->age - 1.96 * $sex);
+    }
+
+    /**
+     * SCI-ARMI per section (needs AMS only). Null where AMS is missing or the expected score is ≤ 0.
+     *
+     * @param  array<string, int>  $sums  self_care, respiration_sphincter, mobility
+     * @return array{self_care: float|null, respiration_sphincter: float|null, mobility: float|null}
+     */
+    public static function sectionSciarmi(array $sums, ?int $ams): array
+    {
+        $expected = $ams === null ? [] : [
+            'self_care' => 8.139 - 0.001 * $ams ** 2 + 0.216 * $ams,
+            'respiration_sphincter' => 14.097 - 0.003 * $ams ** 2 + 0.58 * $ams,
+            'mobility' => -4.293 - 0.002 * $ams ** 2 + 0.625 * $ams,
+        ];
+
+        $out = [];
+        foreach (['self_care', 'respiration_sphincter', 'mobility'] as $key) {
+            $out[$key] = isset($expected[$key]) && $expected[$key] > 0
+                ? round(100 * $sums[$key] / $expected[$key], 2)
+                : null;
+        }
+
+        return $out;
     }
 
     /**

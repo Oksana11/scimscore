@@ -1,7 +1,11 @@
 {{-- Result summary (mockup "SCIM III result"). Expects: $assessment (with result). --}}
 @php
     $r = $assessment->result;
-    $sections = [['Self-Care', $r->self_care, 20], ['Respiration & Sphincter', $r->respiration_sphincter, 40], ['Mobility', $r->mobility, 40]];
+    $sections = [
+        ['Self-Care', $r->self_care, 20, $r->sciarmi_self_care],
+        ['Respiration & Sphincter', $r->respiration_sphincter, 40, $r->sciarmi_respiration_sphincter],
+        ['Mobility', $r->mobility, 40, $r->sciarmi_mobility],
+    ];
 @endphp
 <div class="grid gap-5 lg:grid-cols-2">
     <div class="rounded-2xl bg-blue-900 p-7 text-white">
@@ -26,10 +30,11 @@
 
     <div class="card">
         <div class="space-y-4">
-            @foreach ($sections as [$label, $score, $max])
+            @foreach ($sections as [$label, $score, $max, $armi])
                 <div>
                     <div class="flex justify-between text-base"><span class="font-semibold">{{ $label }}</span><span><strong class="tabular-nums">{{ $score }}</strong><span class="text-slate-400"> / {{ $max }}</span></span></div>
                     <meter class="mt-1.5 h-2 w-full" min="0" max="{{ $max }}" value="{{ $score }}"></meter>
+                    <p class="mt-1 text-sm text-slate-500">SCI-ARMI <strong class="text-ink tabular-nums">{{ $armi !== null ? ((float) $armi).'%' : '—' }}</strong></p>
                 </div>
             @endforeach
         </div>

@@ -46,13 +46,15 @@
                             <td class="px-5 py-2.5 text-right tabular-nums {{ $cls($d) }}">{{ $fmt($d) }}</td>
                         </tr>
                     @endforeach
-                    @php $da = ($a->result->sciarmi_total !== null && $b->result->sciarmi_total !== null) ? round((float) $b->result->sciarmi_total - (float) $a->result->sciarmi_total, 2) : null; @endphp
-                    <tr>
-                        <td class="px-5 py-2.5">SCI-ARMI</td>
-                        <td class="px-5 py-2.5 text-right tabular-nums">{{ $a->result->sciarmi_total ?? '—' }}</td>
-                        <td class="px-5 py-2.5 text-right tabular-nums">{{ $b->result->sciarmi_total ?? '—' }}</td>
-                        <td class="px-5 py-2.5 text-right tabular-nums {{ $cls($da) }}">{{ $fmt($da) }}</td>
-                    </tr>
+                    @foreach (['SCI-ARMI' => 'sciarmi_total', 'SCI-ARMI self-care' => 'sciarmi_self_care', 'SCI-ARMI respiration & sphincter' => 'sciarmi_respiration_sphincter', 'SCI-ARMI mobility' => 'sciarmi_mobility'] as $label => $key)
+                        @php $da = ($a->result->{$key} !== null && $b->result->{$key} !== null) ? round((float) $b->result->{$key} - (float) $a->result->{$key}, 2) : null; @endphp
+                        <tr>
+                            <td class="px-5 py-2.5">{{ $label }}</td>
+                            <td class="px-5 py-2.5 text-right tabular-nums">{{ $a->result->{$key} ?? '—' }}</td>
+                            <td class="px-5 py-2.5 text-right tabular-nums">{{ $b->result->{$key} ?? '—' }}</td>
+                            <td class="px-5 py-2.5 text-right tabular-nums {{ $cls($da) }}">{{ $fmt($da) }}</td>
+                        </tr>
+                    @endforeach
                     <tr>
                         <td class="px-5 py-2.5">Grade</td>
                         <td class="px-5 py-2.5 text-right">{{ $a->result->grade ?? '—' }}</td>
