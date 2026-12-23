@@ -16,7 +16,7 @@
                 <p class="text-sm text-white/85">SCI-ARMI</p>
                 <p class="text-xs text-white/60">Adapted for SCIM {{ $assessment->scim_version->value }}</p>
             </div>
-            <p class="text-right text-3xl font-bold tabular-nums">{{ $r->sciarmi_total !== null ? ((float) $r->sciarmi_total).'%' : '—' }}</p>
+            <p class="text-right text-3xl font-bold tabular-nums">{{ $r->sciarmi_total !== null ? (float) $r->sciarmi_total : '—' }}</p>
             <div>
                 <p class="text-sm text-white/85">SCIM grade</p>
                 <p class="text-xs text-white/60">Nearest reference profile</p>
@@ -34,7 +34,7 @@
                 <div>
                     <div class="flex justify-between text-base"><span class="font-semibold">{{ $label }}</span><span><strong class="tabular-nums">{{ $score }}</strong><span class="text-slate-400"> / {{ $max }}</span></span></div>
                     <meter class="mt-1.5 h-2 w-full" min="0" max="{{ $max }}" value="{{ $score }}"></meter>
-                    <p class="mt-1 text-sm text-slate-500">SCI-ARMI <strong class="text-ink tabular-nums">{{ $armi !== null ? ((float) $armi).'%' : '—' }}</strong></p>
+                    <p class="mt-1 text-sm text-slate-500">SCI-ARMI <strong class="text-ink tabular-nums">{{ $armi !== null ? (float) $armi : '—' }}</strong></p>
                 </div>
             @endforeach
         </div>
