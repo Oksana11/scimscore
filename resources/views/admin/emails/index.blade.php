@@ -32,6 +32,12 @@
                     @error('support_email') <p class="field-error">{{ $message }}</p> @enderror
                 </div>
                 <div>
+                    <label for="support_notify_emails" class="label">Notify about new support messages</label>
+                    <textarea id="support_notify_emails" name="support_notify_emails" rows="2" class="input" maxlength="1000" placeholder="one address per line">{{ old('support_notify_emails', $notifyEmails) }}</textarea>
+                    <p class="hint">These addresses get a short reminder when someone sends the contact form. The message itself is not emailed — read it under Support.</p>
+                    @error('support_notify_emails') <p class="field-error">{{ $message }}</p> @enderror
+                </div>
+                <div>
                     <label for="email_footer" class="label">Footer of every email</label>
                     <textarea id="email_footer" name="email_footer" rows="4" class="input" maxlength="1000">{{ old('email_footer', $footer) }}</textarea>
                     <p class="hint">Placeholders: {support_email}, {app_name}, {site_url}</p>

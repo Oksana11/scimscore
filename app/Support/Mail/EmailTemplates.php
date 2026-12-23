@@ -79,6 +79,14 @@ final class EmailTemplates
                 'heading' => 'Reply from SCIMSCORE support',
                 'body' => "If you have more questions, use the contact form on {site_url}/support or write to {support_email}.\nPlease never include patient-identifying information in your messages.",
             ],
+            'support_notification' => [
+                'label' => 'New support message (to administrators)',
+                'description' => 'Reminder sent to the addresses in "Notify about new support messages". The message itself is never included.',
+                'placeholders' => $common,
+                'subject' => 'New message in SCIMSCORE support',
+                'heading' => 'New support message',
+                'body' => "A new message was added to SCIMSCORE support.\nSign in to the admin panel to read and answer it: {site_url}/admin/support\nFor privacy, the message itself is not included in this email.",
+            ],
             'assessment_result' => [
                 'label' => 'Assessment result',
                 'description' => 'Text shown below the result table of an emailed SCIM assessment. The table is always included.',

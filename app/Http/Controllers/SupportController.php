@@ -2,13 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\SupportNotificationMail;
+use App\Models\Setting;
 use App\Models\SupportMessage;
 use App\Support\Security\Altcha;
 use App\Support\Security\AuditLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\View\View;
+use Throwable;
 
 /**
  * Public contact form. Messages are stored (encrypted) for administrators — not emailed.
@@ -44,8 +49,26 @@ class SupportController extends Controller
             'message' => trim($data['message']),
         ]);
         $audit->log('support.message_received', $msg);
+        $this->notifyAdmins();
 
         return redirect()->route('support')->with('status', 'Thank you! Your message has been sent. We will reply by email.');
+    }
+
+    /**
+     * "Check the admin panel" reminder. A mail failure must not lose the visitor's message.
+     */
+    private function notifyAdmins(): void
+    {
+        $recipients = Setting::supportNotifyEmails();
+        if ($recipients === []) {
+            return;
+        }
+
+        try {
+            Mail::to($recipients)->send(new SupportNotificationMail);
+        } catch (Throwable $e) {
+            Log::warning('Support notification email failed', ['error' => $e->getMessage()]);
+        }
     }
 
     /**
