@@ -75,10 +75,12 @@ class SupportTest extends TestCase
 
         Mail::assertSent(SupportNotificationMail::class, function (SupportNotificationMail $m) {
             $html = $m->render();
+            $this->assertStringContainsString('/admin/support', $html);
+            $this->assertStringNotContainsString('Private question', $html);
+            $this->assertStringNotContainsString('Secret subject', $html);
+            $this->assertStringNotContainsString('doc@example.com', $html);
 
-            return $m->hasTo('mpassov@example.com') && $m->hasTo('second@example.com')
-                && str_contains($html, '/admin/support')
-                && ! str_contains($html, 'Private question') && ! str_contains($html, 'Secret subject') && ! str_contains($html, 'doc@example.com');
+            return $m->hasTo('mpassov@example.com') && $m->hasTo('second@example.com');
         });
         Mail::assertNotSent(SupportReplyMail::class);
         $this->assertSame(1, SupportMessage::query()->count());
@@ -90,7 +92,7 @@ class SupportTest extends TestCase
 
         $this->post('/admin/emails/settings', ['support_email' => 'support@example.com', 'support_notify_emails' => 'not-an-email'])
             ->assertSessionHasErrors('support_notify_emails');
-        $this->post('/admin/emails/settings', ['support_email' => 'support@example.com', 'support_notify_emails' => "MPassov@Example.com, other@example.com"])
+        $this->post('/admin/emails/settings', ['support_email' => 'support@example.com', 'support_notify_emails' => 'MPassov@Example.com, other@example.com'])
             ->assertSessionHasNoErrors();
 
         $this->assertSame(['mpassov@example.com', 'other@example.com'], Setting::supportNotifyEmails());
