@@ -40,6 +40,21 @@ class Setting extends Model
         Cache::forget(self::CACHE_KEY);
     }
 
+    /**
+     * Administrators to remind about new contact form messages (setting, one per line or comma-separated).
+     *
+     * @return list<string>
+     */
+    public static function supportNotifyEmails(): array
+    {
+        $raw = (string) static::get('support_notify_emails', '');
+
+        return array_values(array_unique(array_filter(
+            array_map(fn ($e) => mb_strtolower(trim($e)), preg_split('/[\s,;]+/', $raw) ?: []),
+            fn ($e) => filter_var($e, FILTER_VALIDATE_EMAIL) !== false,
+        )));
+    }
+
     public static function supportEmail(): string
     {
         return (string) static::get('support_email', (string) config('scim.support_email'));

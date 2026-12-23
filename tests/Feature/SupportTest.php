@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Mail\SupportNotificationMail;
 use App\Mail\SupportReplyMail;
 use App\Models\Admin;
+use App\Models\Setting;
 use App\Models\SupportMessage;
 use App\Models\SupportReply;
 use App\Support\Security\Totp;
@@ -61,6 +63,40 @@ class SupportTest extends TestCase
         $this->assertStringNotContainsString('doc@example.com', $raw->email);
         $this->assertStringNotContainsString('export', $raw->message);
         Mail::assertNothingSent();
+    }
+
+    public function test_admins_get_a_reminder_without_the_message(): void
+    {
+        Mail::fake();
+        Setting::put('support_notify_emails', "mpassov@example.com\nsecond@example.com");
+
+        $this->post('/support', ['email' => 'doc@example.com', 'subject' => 'Secret subject', 'message' => 'Private question text', 'altcha' => $this->captcha()])
+            ->assertRedirect('/support');
+
+        Mail::assertSent(SupportNotificationMail::class, function (SupportNotificationMail $m) {
+            $html = $m->render();
+            $this->assertStringContainsString('/admin/support', $html);
+            $this->assertStringNotContainsString('Private question', $html);
+            $this->assertStringNotContainsString('Secret subject', $html);
+            $this->assertStringNotContainsString('doc@example.com', $html);
+
+            return $m->hasTo('mpassov@example.com') && $m->hasTo('second@example.com');
+        });
+        Mail::assertNotSent(SupportReplyMail::class);
+        $this->assertSame(1, SupportMessage::query()->count());
+    }
+
+    public function test_admin_sets_notification_addresses(): void
+    {
+        $this->admin();
+
+        $this->post('/admin/emails/settings', ['support_email' => 'support@example.com', 'support_notify_emails' => 'not-an-email'])
+            ->assertSessionHasErrors('support_notify_emails');
+        $this->post('/admin/emails/settings', ['support_email' => 'support@example.com', 'support_notify_emails' => 'MPassov@Example.com, other@example.com'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(['mpassov@example.com', 'other@example.com'], Setting::supportNotifyEmails());
+        $this->get('/admin/emails')->assertOk()->assertSee('Notify about new support messages')->assertSee('mpassov@example.com');
     }
 
     public function test_captcha_is_required_and_checked(): void
