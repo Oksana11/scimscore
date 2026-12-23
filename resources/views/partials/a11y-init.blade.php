@@ -1,0 +1,2 @@
+{{-- Applies the saved accessibility settings before the first paint (no flash). See resources/js/a11y.js. --}}
+<script nonce="{{ \Illuminate\Support\Facades\Vite::cspNonce() }}">try{var a=JSON.parse(localStorage.getItem('a11y')||'{}'),h=document.documentElement;if(a.size>=1&&a.size<=4)h.dataset.textSize=String(a.size);if(['white','cream','dark'].indexOf(a.theme)>=0)h.dataset.theme=a.theme;if(a.links===true)h.dataset.links='underline'}catch(e){}</script>
