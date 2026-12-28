@@ -51,6 +51,21 @@ class SecurityHeadersTest extends TestCase
         $this->get('https://localhost/')->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     }
 
+    public function test_https_behind_cloudfront_is_detected_from_config(): void
+    {
+        $this->withoutVite();
+        config(['security.headers.hsts' => true]);
+
+        // Not trusted: forwarded headers are ignored.
+        config(['security.trusted_proxies' => '']);
+        $this->withHeaders(['X-Forwarded-Proto' => 'https'])->get('/')->assertHeaderMissing('Strict-Transport-Security');
+
+        // Trusted (TRUSTED_PROXIES=*): CloudFront's header is honoured.
+        config(['security.trusted_proxies' => '*']);
+        $this->withHeaders(['CloudFront-Forwarded-Proto' => 'https'])->get('/')->assertHeader('Strict-Transport-Security', 'max-age=31536000');
+        $this->withHeaders(['X-Forwarded-Proto' => 'https'])->get('/')->assertHeader('Strict-Transport-Security', 'max-age=31536000');
+    }
+
     public function test_site_isolation_and_no_js_readable_csrf_cookie(): void
     {
         $this->withoutVite();

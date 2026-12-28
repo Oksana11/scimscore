@@ -7,10 +7,12 @@ use App\Http\Middleware\EnsureProfileComplete;
 use App\Http\Middleware\EnsureUserIsActive;
 use App\Http\Middleware\PreventRequestForgery;
 use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\TrustConfiguredProxies;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Illuminate\Http\Middleware\TrustProxies;
 use Illuminate\Http\Request;
 
 return Application::configure(basePath: dirname(__DIR__))
@@ -21,12 +23,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->append(CanonicalHost::class);
-        $proxies = array_values(array_filter(array_map('trim', explode(',', (string) env('TRUSTED_PROXIES', '')))));
-        if ($proxies !== []) {
-            // "*" = trust the direct peer (e.g. CloudFront when port 80 is open to CloudFront only).
-            $middleware->trustProxies(at: $proxies === ['*'] ? '*' : $proxies);
-            $middleware->prepend(CloudFrontProto::class);
-        }
+        // Proxies come from config at request time (works with a cached config); CloudFrontProto
+        // only copies a header that TrustProxies then honours for trusted peers alone.
+        $middleware->replace(TrustProxies::class, TrustConfiguredProxies::class);
+        $middleware->prepend(CloudFrontProto::class);
 
         $middleware->append(SecurityHeaders::class);
         $middleware->web(append: ['throttle:web'], replace: [
