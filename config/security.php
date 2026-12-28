@@ -18,8 +18,11 @@ return [
 
     'headers' => [
         'csp' => (bool) env('CSP_ENABLED', true),
-        'hsts' => (bool) env('HSTS_ENABLED', false),
+        // HTTPS only from now on for this host (sent on HTTPS responses only). Subdomains are
+        // opt-in: old.scimscore.com and other hosts are not under our control.
+        'hsts' => (bool) env('HSTS_ENABLED', true),
         'hsts_max_age' => (int) env('HSTS_MAX_AGE', 31536000),
+        'hsts_subdomains' => (bool) env('HSTS_INCLUDE_SUBDOMAINS', false),
     ],
 
     /*

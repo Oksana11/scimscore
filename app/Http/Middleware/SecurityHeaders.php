@@ -46,7 +46,7 @@ class SecurityHeaders
         if (config('security.headers.hsts') && $request->isSecure()) {
             $headers->set(
                 'Strict-Transport-Security',
-                'max-age='.config('security.headers.hsts_max_age').'; includeSubDomains'
+                'max-age='.config('security.headers.hsts_max_age').(config('security.headers.hsts_subdomains') ? '; includeSubDomains' : '')
             );
         }
 
