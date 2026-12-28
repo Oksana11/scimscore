@@ -1,0 +1,29 @@
+name: Update composer.lock (one-off)
+on:
+  push:
+    branches: [security/hsts]
+    paths: ['.github/workflows/update-lock-once.yml']
+permissions:
+  contents: write
+jobs:
+  lock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: intl, gd, zip, bcmath
+          tools: composer:v2
+      - name: Update Carbon (security)
+        run: |
+          composer update nesbot/carbon --with-all-dependencies --no-install --no-scripts --no-interaction
+          composer audit --locked
+      - name: Commit lock
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git rm -q .github/workflows/update-lock-once.yml
+          git add composer.lock
+          git commit -m 'composer: Carbon 3.17 (security)'
+          git push
