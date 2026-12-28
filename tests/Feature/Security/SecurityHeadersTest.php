@@ -45,7 +45,10 @@ class SecurityHeadersTest extends TestCase
         config(['security.headers.hsts' => true]);
 
         $this->get('/')->assertHeaderMissing('Strict-Transport-Security');
-        $this->get('https://localhost/')->assertHeader('Strict-Transport-Security');
+        $this->get('https://localhost/')->assertHeader('Strict-Transport-Security', 'max-age=31536000');
+
+        config(['security.headers.hsts_subdomains' => true]);
+        $this->get('https://localhost/')->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
     }
 
     public function test_site_isolation_and_no_js_readable_csrf_cookie(): void
