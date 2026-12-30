@@ -90,7 +90,9 @@
         },
         "audit": {
             "ignore": {
-                "PKSA-fzw3-cjhk-3239": "OpenSpout ODS/XLSX readers only; the app never reads spreadsheets, it only writes XLSX. Fixed release 5.16.1 needs PHP 8.4 (server: 8.3). Revisit with the PHP 8.4 upgrade."
+                "PKSA-fzw3-cjhk-3239": "OpenSpout ODS/XLSX readers only; the app never reads spreadsheets, it only writes XLSX. Fixed release 5.16.1 needs PHP 8.4 (server: 8.3). Revisit with the PHP 8.4 upgrade.",
+                "PKSA-9jxj-4k5r-h64d": "OpenSpout XLSX reader only (never used: the app only writes XLSX). Fix needs OpenSpout 5 / PHP 8.4. Revisit with the PHP 8.4 upgrade.",
+                "PKSA-q68c-y5mx-rvtm": "OpenSpout XLSX/ODS readers only (never used: the app only writes XLSX). Fix needs OpenSpout 5 / PHP 8.4. Revisit with the PHP 8.4 upgrade."
             }
         }
     },

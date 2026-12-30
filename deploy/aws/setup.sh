@@ -10,9 +10,14 @@ REPO=https://github.com/Oksana11/scimscore.git
 
 echo "== Packages"
 sudo apt-get update -q
-sudo apt-get install -y -q php8.3-fpm php8.3-cli php8.3-mysql php8.3-mbstring php8.3-intl \
+sudo apt-get install -y -q nginx git curl php8.3-fpm php8.3-cli php8.3-mysql php8.3-mbstring php8.3-intl \
     php8.3-gd php8.3-zip php8.3-bcmath php8.3-xml php8.3-curl php8.3-opcache \
     mysql-client-core-8.0 unattended-upgrades
+
+if ! command -v aws >/dev/null; then
+    echo "== AWS CLI (Secrets Manager)"
+    sudo snap install aws-cli --classic
+fi
 
 echo "== PHP hardening"
 sudo tee /etc/php/8.3/fpm/conf.d/99-scimscore.ini >/dev/null <<'INI'
